@@ -13,8 +13,11 @@ export const gymConfig = {
     'Champadanga’s dedicated strength and cardio training floor on College Road. Free weights, commercial cardio, functional conditioning, and supportive trainers — open late until 11:30 PM.',
   demoNotice: 'Demo showcase — contact numbers and social handles shown are non-active placeholders.',
 
+  siteUrl: 'https://shadowninja271828.github.io/D3',
+
   branding: {
     logo: withBasePath('/images/royal-fitness-logo.jpg'),
+    ogImage: 'https://shadowninja271828.github.io/D3/images/royal-fitness-logo.jpg',
     heroImage:
       'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
     heroImageAlt: 'Athlete gripping a heavy barbell in a dark strength gym',

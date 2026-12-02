@@ -15,7 +15,7 @@ export default function MobileStickyBar() {
     <>
       {/* Mobile Bottom Sticky Bar (<768px) */}
       <div
-        className="fixed right-0 bottom-0 left-0 z-50 border-t border-[#252934] bg-[#0b0c0f]/95 px-3 py-2.5 backdrop-blur-md md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-50 border-t border-[#252934] bg-[#0b0c0f]/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
         role="region"
         aria-label="Quick contact actions"
       >
