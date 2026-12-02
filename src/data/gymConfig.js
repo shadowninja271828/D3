@@ -14,7 +14,13 @@ export const gymConfig = {
   branding: {
     logo: withBasePath('/images/royal-fitness-logo.jpg'),
     heroImage: withBasePath('/images/hero-gym.jpg'),
-    heroImageAlt: 'Royal Fitness Champadanga strength and cardio floor with racks, dumbbells, and treadmills',
+    heroImageAlt: 'Royal Fitness Champadanga strength and cardio training floor',
+    heroFallbackHighlights: [
+      { label: 'Strength Floor', detail: 'Olympic racks, barbells & 2.5–40 kg dumbbells' },
+      { label: 'Cardio Deck', detail: 'Commercial treadmills, bikes & conditioning zone' },
+      { label: 'Floor Coaching', detail: 'Supportive trainers for form & progressive splits' },
+      { label: 'Late Hours', detail: 'Open morning & evening shifts till 11:30 PM' },
+    ],
   },
 
   heroStats: [
@@ -67,7 +73,6 @@ export const gymConfig = {
       icon: 'Dumbbell',
       title: 'Strength & Free Weights',
       spec: 'Racks · Olympic Bars · 2.5–40 kg Dumbbells',
-      image: withBasePath('/images/strength-zone.jpg'),
       description:
         'Full dumbbell racks, Olympic barbells, squat racks, and plate-loaded machines kept clean and serviceable.',
     },
@@ -77,7 +82,6 @@ export const gymConfig = {
       icon: 'Activity',
       title: 'Cardio & Conditioning',
       spec: 'Commercial Treadmills · Rowers · Bikes',
-      image: withBasePath('/images/cardio-zone.jpg'),
       description:
         'Commercial treadmills, cross-trainers, and rowing machines maintained for daily endurance and fat-loss work.',
     },
@@ -87,7 +91,6 @@ export const gymConfig = {
       icon: 'Users',
       title: 'Supportive Floor Coaching',
       spec: 'Form Correction · Beginner Splits · Spotting',
-      image: withBasePath('/images/hero-gym.jpg'),
       description:
         'Approachable trainers on the floor to correct posture, guide beginners, and build progressive weekly splits.',
     },
@@ -97,7 +100,6 @@ export const gymConfig = {
       icon: 'Flame',
       title: 'Functional & Core Zone',
       spec: 'Kettlebells · Bands · Mobility Floor',
-      image: withBasePath('/images/strength-zone.jpg'),
       description:
         'Dedicated space for kettlebells, resistance bands, mobility drills, and bodyweight conditioning.',
     },
@@ -107,7 +109,6 @@ export const gymConfig = {
       icon: 'MonitorPlay',
       title: 'Online Classes Support',
       spec: 'Remote Guided Sessions · Home Fallback',
-      image: withBasePath('/images/cardio-zone.jpg'),
       description:
         'Guided remote workout sessions for travel or busy days when you cannot make it to the College Road floor.',
     },
@@ -117,7 +118,6 @@ export const gymConfig = {
       icon: 'ClipboardList',
       title: 'Diet & Routine Guidance',
       spec: 'Bengali Home Meals · Workout Logs',
-      image: withBasePath('/images/hero-gym.jpg'),
       description:
         'Practical home-friendly meal charts and progressive workout logs tailored to fat loss or lean muscle gain.',
     },
