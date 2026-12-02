@@ -1,209 +1,192 @@
 'use client';
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Flame, MessageCircle, Star } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
-const heroContainer = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.05 },
-  },
-};
-
-const heroItem = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
 export default function Hero() {
   const [heroError, setHeroError] = useState(false);
+  const [crestError, setCrestError] = useState(false);
+  const sectionRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.12]);
 
   const trialUrl = buildWhatsAppUrl(
     gymConfig.contact.whatsappNumber,
     gymConfig.contact.defaultTrialMessage
   );
 
-  const marqueeLoop = [...gymConfig.marqueeItems, ...gymConfig.marqueeItems];
-
   return (
     <section
       id="home"
-      className="bg-diagonal-stripes relative overflow-hidden bg-[#0b0c0f] pt-6 pb-8 sm:pt-12 sm:pb-14"
+      ref={sectionRef}
+      className="relative flex min-h-[88dvh] flex-col justify-between overflow-hidden border-b border-[#232732] bg-[#0a0b0e]"
     >
-      {/* Subtle warm radial glow behind right hero visual */}
-      <div
+      {/* Full-bleed Parallax Gym Floor Backdrop */}
+      <motion.div
+        style={{ y: bgY, scale: bgScale }}
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 right-0 h-[420px] w-[420px] rounded-full bg-[#ea580c]/10 blur-[120px]"
-      />
-
-      {/* Giant subtle background watermark */}
-      <div
-        aria-hidden="true"
-        className="font-display pointer-events-none absolute inset-x-0 bottom-14 hidden select-none text-center text-[11rem] leading-none tracking-widest text-white/[0.025] uppercase lg:block"
+        className="pointer-events-none absolute inset-0 z-0"
       >
-        ROYAL FITNESS
+        {!heroError ? (
+          <img
+            src={gymConfig.branding.heroImage}
+            alt={gymConfig.branding.heroImageAlt}
+            className="h-full w-full object-cover object-center opacity-45"
+            onError={() => setHeroError(true)}
+          />
+        ) : (
+          <div className="h-full w-full bg-[#12141a]" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0b0e] via-[#0a0b0e]/85 to-[#0a0b0e]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0e] via-transparent to-[#0a0b0e]/60" />
+      </motion.div>
+
+      {/* Top Monospace Metadata Strip */}
+      <div className="relative z-10 border-b border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3 text-[11px] sm:px-6">
+          <span className="font-mono-tech tracking-[0.18em] text-[#d97706] uppercase">
+            {gymConfig.location.shortArea} · {gymConfig.localName}
+          </span>
+          <span className="font-mono-tech flex items-center gap-2 tracking-[0.14em] text-[#f2efe9]/80 uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ea580c]" />
+            <span>OPEN {gymConfig.hours.summary}</span>
+          </span>
+        </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column */}
-          <motion.div
-            variants={heroContainer}
-            initial="hidden"
-            animate="show"
-            className="lg:col-span-6"
-          >
-            <motion.div variants={heroItem}>
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-[#252934] bg-[#13151b]/90 px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#d1d5db] uppercase">
-                <span className="h-2 w-2 rounded-full bg-[#f97316] shadow-[0_0_8px_#f97316]" />
-                {gymConfig.eyebrow}
+      {/* Main Architectural Hero Body */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <div className="grid items-end gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-3"
+            >
+              <span className="h-[2px] w-10 bg-[#ea580c]" aria-hidden="true" />
+              <span className="font-mono-tech text-xs tracking-[0.22em] text-[#f2efe9]/75 uppercase">
+                IRON · CARDIO · GUIDED COACHING
               </span>
             </motion.div>
 
             <motion.h1
-              variants={heroItem}
-              className="font-display mt-5 text-[3.5rem] leading-[0.94] tracking-tight text-[#f3f4f6] uppercase sm:text-[4.8rem] lg:text-[5.5rem]"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display mt-5 text-5xl leading-[0.95] font-bold tracking-tight text-[#f2efe9] uppercase sm:text-7xl lg:text-[5.25rem]"
             >
-              <span className="block">{gymConfig.heroLines[0]}</span>
-              <span className="block">{gymConfig.heroLines[1]}</span>
-              <span className="block text-[#f97316]">{gymConfig.heroLines[2]}</span>
+              TRAIN WITH{' '}
+              <span className="text-[#ea580c]">PURPOSE.</span>
+              <span className="mt-1 block text-[#f2efe9]/95">
+                LEAVE NOTHING BEHIND.
+              </span>
             </motion.h1>
 
             <motion.p
-              variants={heroItem}
-              className="mt-5 max-w-lg text-sm leading-relaxed text-[#9ca3af] sm:text-base"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 max-w-xl text-sm leading-relaxed text-[#d1d5db] sm:text-base"
             >
-              {gymConfig.heroDescription}
+              {gymConfig.heroSubhead}
             </motion.p>
 
             <motion.div
-              variants={heroItem}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 href={trialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#f97316] px-7 py-3.5 text-xs font-extrabold tracking-wider text-[#0b0c0f] uppercase shadow-[0_0_24px_rgba(249,115,22,0.28)] transition-colors hover:bg-[#ea580c]"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2.5 bg-[#ea580c] px-7 py-3.5 text-xs font-bold tracking-[0.16em] text-[#f2efe9] uppercase transition-colors hover:bg-[#c2410c]"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Claim Your Free Trial</span>
+                <span>Book Free Trial on WhatsApp</span>
               </motion.a>
 
               <motion.a
-                whileHover={{ scale: 1.02 }}
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                href="#programs"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#2f3543] bg-[#13151b]/80 px-7 py-3.5 text-xs font-bold tracking-wider text-[#f3f4f6] uppercase transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+                href="#plans"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 border border-white/20 bg-[#0a0b0e]/70 px-7 py-3.5 text-xs font-bold tracking-[0.16em] text-[#f2efe9] uppercase backdrop-blur-sm transition-colors hover:border-[#d97706] hover:text-[#d97706]"
               >
-                <span>Explore Programs</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>View Membership Plans</span>
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </motion.a>
             </motion.div>
-          </motion.div>
+          </div>
 
-          {/* Right Column: Editorial Framed Gym Photo + Floating Motion Badges */}
+          {/* Right Column: Framed Royal Fitness Emblem Crest */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="hidden lg:col-span-4 lg:flex lg:justify-end"
           >
-            {/* Subtle tilted accent outline behind card */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-2 rotate-2 rounded-3xl border border-[#f97316]/30"
-            />
-
-            <div className="relative overflow-hidden rounded-3xl border border-[#252934] bg-[#13151b] shadow-2xl">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#13151b] sm:aspect-[4/4.3]">
-                {!heroError ? (
+            <div className="w-64 border border-[#d97706]/35 bg-[#0a0b0e]/85 p-4 backdrop-blur-md">
+              <div className="aspect-square w-full overflow-hidden border border-white/10 bg-[#0a0b0e]">
+                {!crestError ? (
                   <img
-                    src={gymConfig.branding.heroImage}
-                    alt={gymConfig.branding.heroImageAlt}
+                    src={gymConfig.branding.logo}
+                    alt={`${gymConfig.name} lion crest`}
                     className="h-full w-full object-cover"
-                    onError={() => setHeroError(true)}
+                    onError={() => setCrestError(true)}
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
-                    <span className="font-display text-3xl text-[#f97316] uppercase">
-                      {gymConfig.name}
-                    </span>
-                    <span className="text-xs text-[#9ca3af]">
-                      {gymConfig.location.streetAddress}
-                    </span>
+                  <div className="font-display flex h-full w-full items-center justify-center text-3xl text-[#ea580c]">
+                    ROYAL FITNESS
                   </div>
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0c0f]/70 via-transparent to-transparent" />
               </div>
-            </div>
-
-            {/* Floating Top-Left Dark Glass Shift Badge */}
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute top-4 -left-2 z-20 flex items-center gap-3 rounded-2xl border border-[#2a2f3d] bg-[#13151b]/95 px-3.5 py-2.5 shadow-xl backdrop-blur-md sm:-left-6 sm:top-8"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f97316] text-[#0b0c0f]">
-                <Flame className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="leading-tight">
-                <span className="block text-[11px] text-[#9ca3af]">Open Daily</span>
-                <span className="block text-xs font-bold text-[#f3f4f6] sm:text-sm">
-                  {gymConfig.hours.summary}
+              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
+                <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#8f96a3] uppercase">
+                  OFFICIAL FLOOR
+                </span>
+                <span className="font-mono-tech text-[11px] font-semibold text-[#d97706]">
+                  {gymConfig.trust.googleRating} ★ ({gymConfig.trust.reviewCount})
                 </span>
               </div>
-            </motion.div>
-
-            {/* Floating Bottom-Right Warm Cream Contrast Stat Card */}
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-              className="absolute -right-2 -bottom-4 z-20 rounded-2xl bg-[#f5f1ea] px-4 py-3.5 text-[#0b0c0f] shadow-2xl sm:-right-4 sm:-bottom-5 sm:px-5 sm:py-4"
-            >
-              <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-[#52525b] uppercase">
-                <Star className="h-3.5 w-3.5 fill-[#ea580c] text-[#ea580c]" aria-hidden="true" />
-                <span>Google Rating</span>
-              </div>
-              <div className="font-display mt-0.5 text-3xl leading-none text-[#0b0c0f] sm:text-4xl">
-                {gymConfig.trust.googleRating} ★
-              </div>
-              <p className="mt-1 text-[11px] font-medium text-[#52525b]">
-                {gymConfig.trust.reviewCount} local member reviews
-              </p>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Tilted Full-Width Infinite Animated Marquee Ribbon */}
-      <div className="relative z-10 mt-14 -rotate-1 overflow-hidden border-y border-[#ea580c] bg-[#f97316] py-3 sm:mt-20">
-        <motion.div
-          className="flex w-max items-center gap-8"
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
-        >
-          {marqueeLoop.map((label, index) => (
-            <div key={`${label}-${index}`} className="flex items-center gap-8">
-              <span className="font-display text-lg tracking-wider text-[#0b0c0f] uppercase sm:text-2xl">
-                {label}
+      {/* Bottom-Anchored 4-Column Architectural Stat Bar */}
+      <div className="relative z-10 border-t border-[#232732] bg-[#0a0b0e]/90 backdrop-blur-md">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-[#232732] sm:grid-cols-4 sm:divide-y-0">
+          {gymConfig.heroStats.map((stat, idx) => (
+            <motion.div
+              key={stat.index}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.25 + idx * 0.07 }}
+              className="px-4 py-4 sm:px-6 sm:py-5"
+            >
+              <span className="font-mono-tech block text-[10px] tracking-[0.2em] text-[#d97706]">
+                {stat.index}
               </span>
-              <span className="text-sm font-black text-[#0b0c0f]/60" aria-hidden="true">
-                ✦
-              </span>
-            </div>
+              <p className="font-display mt-1 text-2xl font-bold tracking-wide text-[#f2efe9] sm:text-3xl">
+                {stat.value}
+              </p>
+              <p className="mt-0.5 text-xs text-[#8f96a3]">{stat.label}</p>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

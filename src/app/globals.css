@@ -1,48 +1,41 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display), Impact, sans-serif;
+  --font-display: var(--font-display), sans-serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 :root {
-  --bg-base: #0b0c0f;
-  --bg-surface: #13151b;
-  --bg-elevated: #1b1e26;
-  --border-subtle: #252934;
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --accent-flame: #f97316;
-  --accent-burnt: #ea580c;
-  --accent-gold: #eab308;
-  --accent-crimson: #b91c1c;
+  --bg-obsidian: #0a0b0e;
+  --bg-iron: #12141a;
+  --bg-panel: #181b23;
+  --border-hairline: #232732;
+  --text-bone: #f2efe9;
+  --text-muted: #8f96a3;
+  --accent-ember: #ea580c;
+  --accent-gold: #d97706;
+  --accent-crimson: #991b1b;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-base);
-  color: var(--text-primary);
+  background-color: var(--bg-obsidian);
+  color: var(--text-bone);
 }
 
 body {
-  background-color: var(--bg-base);
-  color: var(--text-primary);
+  background-color: var(--bg-obsidian);
+  color: var(--text-bone);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {
-  font-family: var(--font-display), Impact, sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display), sans-serif;
 }
 
-.bg-diagonal-stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.018) 0px,
-    rgba(255, 255, 255, 0.018) 1px,
-    transparent 1px,
-    transparent 22px
-  );
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
 }
