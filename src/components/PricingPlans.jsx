@@ -175,6 +175,7 @@ export default function PricingPlans() {
                   href={enquireUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-keep-dark={plan.featured ? 'true' : undefined}
                   className={`mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold tracking-wider uppercase transition-colors ${
                     plan.featured
                       ? 'bg-[#0b0c0f] text-[#f3f4f6] hover:bg-[#1b1e26]'

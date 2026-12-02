@@ -33,6 +33,7 @@ function PhotoFacilityCard({ item, index }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -6 }}
+      data-keep-dark="true"
       className="group relative overflow-hidden rounded-2xl border border-[#252934] bg-[#13151b] transition-colors hover:border-[#f97316]/70"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#13151b]">

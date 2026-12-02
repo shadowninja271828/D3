@@ -30,6 +30,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .font-display {
@@ -45,4 +46,69 @@ body {
     transparent 1px,
     transparent 22px
   );
+}
+
+/* Light Mode Theme Overrides (warm alabaster & crisp charcoal ink) */
+html[data-theme='light'] {
+  --bg-base: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efece4;
+  --border-subtle: #e2ddd3;
+  --text-primary: #111318;
+  --text-secondary: #4b5563;
+}
+
+html[data-theme='light'] .bg-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(17, 19, 24, 0.03) 0px,
+    rgba(17, 19, 24, 0.03) 1px,
+    transparent 1px,
+    transparent 22px
+  );
+}
+
+html[data-theme='light'] .bg-\[\#0b0c0f\]:not([data-keep-dark='true']) {
+  background-color: #f7f5f0;
+}
+
+html[data-theme='light'] .bg-\[\#0b0c0f\]\/90:not([data-keep-dark='true']),
+html[data-theme='light'] .bg-\[\#0b0c0f\]\/95:not([data-keep-dark='true']) {
+  background-color: rgba(247, 245, 240, 0.92);
+}
+
+html[data-theme='light'] .bg-\[\#0e1015\]:not([data-keep-dark='true']) {
+  background-color: #efece4;
+}
+
+html[data-theme='light'] .bg-\[\#13151b\]:not([data-keep-dark='true']),
+html[data-theme='light'] .bg-\[\#13151b\]\/90:not([data-keep-dark='true']),
+html[data-theme='light'] .bg-\[\#13151b\]\/95:not([data-keep-dark='true']),
+html[data-theme='light'] .bg-\[\#13151b\]\/80:not([data-keep-dark='true']) {
+  background-color: #ffffff;
+}
+
+html[data-theme='light'] .bg-\[\#1b1e26\]:not([data-keep-dark='true']) {
+  background-color: #f1efe9;
+}
+
+html[data-theme='light'] .border-\[\#252934\],
+html[data-theme='light'] .border-\[\#252934\]\/80,
+html[data-theme='light'] .border-\[\#2f3543\],
+html[data-theme='light'] .border-\[\#2a2f3d\] {
+  border-color: #dfd9ce;
+}
+
+html[data-theme='light'] .text-\[\#f3f4f6\]:not([data-keep-dark='true']):not([data-keep-dark='true'] *),
+html[data-theme='light'] .text-\[\#e5e7eb\]:not([data-keep-dark='true']):not([data-keep-dark='true'] *) {
+  color: #111318;
+}
+
+html[data-theme='light'] .text-\[\#9ca3af\]:not([data-keep-dark='true']):not([data-keep-dark='true'] *),
+html[data-theme='light'] .text-\[\#d1d5db\]:not([data-keep-dark='true']):not([data-keep-dark='true'] *) {
+  color: #4b5563;
+}
+
+html[data-theme='light'] .text-white\/\[0\.025\] {
+  color: rgba(17, 19, 24, 0.045);
 }

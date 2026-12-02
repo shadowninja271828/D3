@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { Menu, MessageCircle, Moon, Phone, Sun, X } from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
@@ -17,6 +17,22 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const [theme, setTheme] = useState('dark');
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem('rf-theme');
+    if (saved === 'light' || saved === 'dark') {
+      setTheme(saved);
+      document.documentElement.dataset.theme = saved;
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem('rf-theme', next);
+  };
 
   const trialUrl = buildWhatsAppUrl(
     gymConfig.contact.whatsappNumber,
@@ -68,6 +84,20 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#252934] bg-[#13151b] text-[#f3f4f6] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
           <a
             href={gymConfig.contact.phoneHref}
             aria-label={`Call ${gymConfig.name}`}
