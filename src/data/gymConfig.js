@@ -17,7 +17,8 @@ export const gymConfig = {
 
   branding: {
     logo: withBasePath('/images/royal-fitness-logo.jpg'),
-    ogImage: 'https://shadowninja271828.github.io/D3/images/royal-fitness-logo.jpg',
+    ogImage:
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&h=630&q=85',
     heroImage:
       'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
     heroImageAlt: 'Athlete gripping a heavy barbell in a dark strength gym',

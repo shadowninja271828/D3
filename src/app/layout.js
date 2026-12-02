@@ -53,15 +53,9 @@ export const metadata = {
     images: [
       {
         url: gymConfig.branding.ogImage,
-        width: 1024,
-        height: 1024,
-        alt: `${gymConfig.name} Logo — ${gymConfig.location.shortArea}`,
-      },
-      {
-        url: gymConfig.branding.heroImage,
         width: 1200,
-        height: 800,
-        alt: gymConfig.branding.heroImageAlt,
+        height: 630,
+        alt: `${gymConfig.name} — ${gymConfig.location.shortArea}`,
       },
     ],
   },
