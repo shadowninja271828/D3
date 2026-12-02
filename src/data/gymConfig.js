@@ -15,8 +15,9 @@ export const gymConfig = {
 
   branding: {
     logo: withBasePath('/images/royal-fitness-logo.jpg'),
-    heroImage: withBasePath('/images/strength-zone.jpg'),
-    heroImageAlt: 'Heavy Olympic barbell and iron weight plates on the Royal Fitness floor',
+    heroImage:
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
+    heroImageAlt: 'Athlete gripping a heavy barbell in a dark strength gym',
   },
 
   marqueeItems: [
@@ -72,7 +73,8 @@ export const gymConfig = {
       icon: 'Dumbbell',
       title: 'Strength & Free Weights',
       badge: 'Free Weights',
-      image: withBasePath('/images/strength-zone.jpg'),
+      image:
+        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80',
       description:
         'Full dumbbell racks, Olympic barbells, squat racks, and plate-loaded machines kept clean and serviceable.',
     },
@@ -81,7 +83,8 @@ export const gymConfig = {
       icon: 'Activity',
       title: 'Cardio & Conditioning',
       badge: 'Fat Loss & Stamina',
-      image: withBasePath('/images/cardio-zone.jpg'),
+      image:
+        'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1000&q=80',
       description:
         'Commercial treadmills, cross-trainers, and rowing machines built for daily endurance and conditioning.',
     },
@@ -90,7 +93,8 @@ export const gymConfig = {
       icon: 'Users',
       title: 'Guided Training Floor',
       badge: 'Supportive Coaches',
-      image: withBasePath('/images/hero-gym.jpg'),
+      image:
+        'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=80',
       description:
         'Approachable trainers on the floor to correct form, guide beginners, and structure weekly workout splits.',
     },
