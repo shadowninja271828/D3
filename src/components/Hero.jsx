@@ -45,7 +45,7 @@ export default function Hero() {
             transition={{ duration: 0.4 }}
             className="text-xs font-bold tracking-[0.22em] text-[#dc2626] uppercase"
           >
-            {gymConfig.name} · {gymConfig.localName}
+            {gymConfig.name} · {gymConfig.location.shortArea}
           </motion.p>
 
           <motion.h1

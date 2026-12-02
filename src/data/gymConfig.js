@@ -4,7 +4,6 @@ export const withBasePath = (path) => `${basePath}${path}`;
 
 export const gymConfig = {
   name: 'Royal Fitness',
-  localName: 'রয়্যাল ফিটনেস',
   shortName: 'Royal Fitness',
   tagline: 'Strength, cardio, and guided floor training on College Road, Champadanga.',
   heroHeadline: {
