@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-display), Impact, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
 :root {
-  --bg-base: #0f1115;
-  --bg-surface: #161920;
-  --bg-elevated: #1d212b;
-  --border-subtle: #272c38;
+  --bg-base: #0b0c0f;
+  --bg-surface: #13151b;
+  --bg-elevated: #1b1e26;
+  --border-subtle: #252934;
   --text-primary: #f3f4f6;
   --text-secondary: #9ca3af;
-  --accent-orange: #ea580c;
-  --accent-amber: #d97706;
+  --accent-flame: #f97316;
+  --accent-burnt: #ea580c;
+  --accent-gold: #eab308;
   --accent-crimson: #b91c1c;
 }
 
@@ -24,4 +30,19 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display), Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.bg-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 22px
+  );
 }
