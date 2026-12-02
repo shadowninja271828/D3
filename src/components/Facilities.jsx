@@ -2,74 +2,64 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Activity,
-  ArrowRight,
-  ClipboardList,
-  Dumbbell,
-  Flame,
-  Users,
-  Weight,
-} from 'lucide-react';
+import { Activity, ClipboardList, Dumbbell, Flame, Users } from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
 
 const iconMap = {
   Dumbbell,
-  Weight,
+  Users,
   Activity,
   Flame,
-  Users,
   ClipboardList,
 };
 
-function ProgramCard({ item, index }) {
+function FeaturedBentoCard({ item, index }) {
   const [imgError, setImgError] = useState(false);
   const Icon = iconMap[item.icon] || Dumbbell;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 22 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay: index * 0.06 }}
-      whileHover={{ y: -5 }}
-      className="group overflow-hidden rounded-2xl border border-[#262832] bg-[#121318] transition-colors hover:border-[#f59e0b]/70"
+      transition={{ duration: 0.45, delay: index * 0.08 }}
+      className="grid overflow-hidden rounded-xl border border-[#272a30] bg-[#17191c] sm:grid-cols-12 lg:col-span-6"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1a1c23]">
+      {/* Image Left (Desktop) / Top (Mobile) */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#101113] sm:col-span-5 sm:aspect-auto sm:h-full">
         {!imgError ? (
           <img
             src={item.image}
             alt={item.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover"
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[#1a1c23] text-[#f59e0b]">
+          <div className="flex h-full min-h-[200px] w-full items-center justify-center bg-[#101113] text-[#dc2626]">
             <Icon className="h-10 w-10" aria-hidden="true" />
           </div>
         )}
-
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121318] via-transparent to-black/25" />
-
-        {/* Top-Left Signal Amber Icon Badge */}
-        <div className="absolute top-3.5 left-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#f59e0b] text-[#0b0b0d] shadow-md">
-          <Icon className="h-5 w-5" aria-hidden="true" />
-        </div>
-
-        {/* Top-Right Price / Included Pill */}
-        <span className="absolute top-3.5 right-3.5 rounded-full border border-white/10 bg-[#0b0b0d]/85 px-3 py-1 text-[11px] font-semibold text-[#f3f4f6] backdrop-blur-sm">
-          {item.pill}
-        </span>
       </div>
 
-      <div className="p-5">
-        <h3 className="font-display text-2xl tracking-wide text-[#f3f4f6] uppercase">
-          {item.title}
-        </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#9ca3af]">
-          {item.description}
-        </p>
+      {/* Copy Right (Desktop) */}
+      <div className="flex flex-col justify-between p-6 sm:col-span-7">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[#dc2626] uppercase">
+            <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{item.eyebrow}</span>
+          </div>
+
+          <h3 className="font-display mt-3 text-3xl font-bold tracking-wide text-[#efece6] uppercase">
+            {item.title}
+          </h3>
+
+          <p className="mt-2.5 text-sm leading-relaxed text-[#9ca3af]">
+            {item.description}
+          </p>
+        </div>
+
+        <div className="mt-6 h-[1px] w-12 bg-[#dc2626]/70" aria-hidden="true" />
       </div>
     </motion.article>
   );
@@ -79,37 +69,54 @@ export default function Facilities() {
   return (
     <section
       id="programs"
-      className="scroll-mt-20 border-b border-[#262832] bg-[#0b0b0d] py-16 sm:py-24"
+      className="scroll-mt-20 border-b border-[#272a30] bg-[#101113] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#f59e0b] uppercase">
-              <span className="h-[2px] w-7 bg-[#f59e0b]" aria-hidden="true" />
-              <span>What We Train</span>
-            </div>
-            <h2 className="font-display mt-3 text-4xl leading-none text-[#f3f4f6] uppercase sm:text-6xl">
-              SIX WAYS TO <span className="text-[#f59e0b]">BUILD REAL STRENGTH.</span>
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#9ca3af] sm:text-base">
-              Clean equipment, supportive floor coaches, and structured routines built for everyday progress on College Road.
-            </p>
-          </div>
-
-          <a
-            href="#plans"
-            className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#2f323e] bg-[#121318] px-5 py-2.5 text-xs font-bold tracking-wider text-[#f3f4f6] uppercase transition-colors hover:border-[#f59e0b] hover:text-[#f59e0b]"
-          >
-            <span>See Pricing</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold tracking-[0.22em] text-[#dc2626] uppercase">
+            Training & Programs
+          </p>
+          <h2 className="font-display mt-2 text-4xl font-extrabold tracking-tight text-[#efece6] uppercase sm:text-5xl">
+            BUILT AROUND CORE STRENGTH & CONDITIONING
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#9ca3af] sm:text-base">
+            Every zone on our College Road floor is kept functional, uncluttered, and backed by attentive coaches.
+          </p>
         </div>
 
-        {/* Static 3-Column Desktop / 1-Column Mobile Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {gymConfig.facilities.map((item, idx) => (
-            <ProgramCard key={item.id} item={item} index={idx} />
+        {/* 12-Column Asymmetric Bento Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Top Row: 2 Wide Featured Side-by-Side Cards (col-span-6 each) */}
+          {gymConfig.featuredPrograms.map((item, idx) => (
+            <FeaturedBentoCard key={item.id} item={item} index={idx} />
           ))}
+
+          {/* Bottom Row: 3 Compact Horizontal Cards (col-span-4 each) */}
+          {gymConfig.compactPrograms.map((item, idx) => {
+            const Icon = iconMap[item.icon] || Activity;
+            return (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="flex items-start gap-4 rounded-xl border border-[#272a30] bg-[#17191c] p-5 lg:col-span-4"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#272a30] bg-[#101113] text-[#dc2626]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-display text-2xl font-bold tracking-wide text-[#efece6] uppercase">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#9ca3af]">
+                    {item.description}
+                  </p>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -23,13 +23,13 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#262832]/80 bg-[#0b0b0d]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#272a30] bg-[#101113]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <a
           href="#home"
-          className="flex min-h-[44px] items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+          className="flex min-h-[44px] items-center gap-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]"
         >
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[#f59e0b]/45 bg-[#121318]">
+          <div className="h-9 w-9 shrink-0 overflow-hidden rounded-md border border-[#272a30] bg-[#17191c]">
             {!logoError ? (
               <img
                 src={gymConfig.branding.logo}
@@ -38,17 +38,17 @@ export default function Navbar() {
                 onError={() => setLogoError(true)}
               />
             ) : (
-              <span className="font-display flex h-full w-full items-center justify-center text-base text-[#f59e0b]">
+              <span className="font-display flex h-full w-full items-center justify-center text-base font-bold text-[#dc2626]">
                 RF
               </span>
             )}
           </div>
           <div className="leading-none">
-            <span className="font-display block text-lg tracking-wider text-[#f3f4f6] uppercase">
-              ROYAL
+            <span className="font-display block text-xl font-extrabold tracking-wider text-[#efece6] uppercase">
+              {gymConfig.name}
             </span>
-            <span className="block text-[10px] font-bold tracking-[0.26em] text-[#f59e0b] uppercase">
-              FITNESS
+            <span className="mt-0.5 block text-[10px] font-medium tracking-[0.2em] text-[#9ca3af] uppercase">
+              Champadanga
             </span>
           </div>
         </a>
@@ -58,10 +58,9 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="group relative inline-flex min-h-[44px] items-center text-sm font-medium text-[#9ca3af] transition-colors hover:text-[#f3f4f6]"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#9ca3af] transition-colors hover:text-[#efece6]"
             >
-              <span>{link.label}</span>
-              <span className="absolute right-0 bottom-2 left-0 h-[2px] origin-left scale-x-0 bg-[#f59e0b] transition-transform duration-200 group-hover:scale-x-100" />
+              {link.label}
             </a>
           ))}
         </nav>
@@ -70,28 +69,26 @@ export default function Navbar() {
           <a
             href={gymConfig.contact.phoneHref}
             aria-label={`Call ${gymConfig.name}`}
-            className="hidden h-11 w-11 items-center justify-center rounded-full border border-[#262832] bg-[#121318] text-[#f3f4f6] transition-colors hover:border-[#f59e0b] hover:text-[#f59e0b] sm:inline-flex"
+            className="hidden h-11 w-11 items-center justify-center rounded-md border border-[#272a30] bg-[#17191c] text-[#efece6] transition-colors hover:border-[#dc2626] hover:text-[#dc2626] sm:inline-flex"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
 
-          <motion.a
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <a
             href={trialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-[44px] items-center gap-2 rounded-full bg-[#f59e0b] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#0b0b0d] uppercase transition-colors hover:bg-[#d97706] sm:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 rounded-md bg-[#dc2626] px-4 py-2.5 text-xs font-bold tracking-wider text-[#efece6] uppercase transition-colors hover:bg-[#b91c1c] sm:inline-flex"
           >
             <span>Book Free Trial</span>
-          </motion.a>
+          </a>
 
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#262832] bg-[#121318] text-[#f3f4f6] transition-colors hover:border-[#f59e0b] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#272a30] bg-[#17191c] text-[#efece6] transition-colors hover:border-[#dc2626] md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -104,8 +101,8 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-[#262832] bg-[#121318] md:hidden"
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-[#272a30] bg-[#17191c] md:hidden"
           >
             <nav className="flex flex-col gap-1 px-4 py-3" aria-label="Mobile navigation">
               {navLinks.map((link) => (
@@ -113,7 +110,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#f3f4f6] transition-colors hover:bg-[#1a1c23]"
+                  className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium text-[#efece6] transition-colors hover:bg-[#101113]"
                 >
                   {link.label}
                 </a>
@@ -123,7 +120,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#f59e0b] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#0b0b0d] uppercase transition-colors hover:bg-[#d97706]"
+                className="mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-[#dc2626] px-4 py-2.5 text-xs font-bold tracking-wider text-[#efece6] uppercase transition-colors hover:bg-[#b91c1c]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Book Free Trial</span>

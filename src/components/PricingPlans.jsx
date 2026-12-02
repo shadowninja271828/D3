@@ -12,23 +12,27 @@ export default function PricingPlans() {
   return (
     <section
       id="plans"
-      className="scroll-mt-20 border-b border-[#262832] bg-[#0e0f13] py-16 sm:py-24"
+      className="scroll-mt-20 border-b border-[#272a30] bg-[#101113] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-4xl leading-[0.98] text-[#f3f4f6] uppercase sm:text-6xl">
-            HONEST PRICING.{' '}
-            <span className="text-[#f59e0b]">ZERO HIDDEN FEES.</span>
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#9ca3af] sm:text-base">
-            No joining-fee traps, no lock-in contracts. Start with a free trial on College Road, then pick the plan that fits.
-          </p>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold tracking-[0.22em] text-[#dc2626] uppercase">
+              Membership Passes
+            </p>
+            <h2 className="font-display mt-2 text-4xl font-extrabold tracking-tight text-[#efece6] uppercase sm:text-5xl">
+              STRAIGHTFORWARD INR FEES. ZERO HIDDEN CHARGES.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#9ca3af] sm:text-base">
+              Pick a pass below and tap enquire to open a pre-filled WhatsApp message with your selected plan and price.
+            </p>
+          </div>
 
-          {/* Monthly / Quarterly Billing Toggle */}
-          <div className="mt-7 inline-flex items-center rounded-full border border-[#262832] bg-[#121318] p-1.5">
+          {/* Restrained Monthly / Quarterly Switch */}
+          <div className="inline-flex self-start rounded-md border border-[#272a30] bg-[#17191c] p-1 md:self-auto">
             {[
               { id: 'monthly', label: 'Monthly' },
-              { id: 'quarterly', label: 'Quarterly', badge: 'Save up to 17%' },
+              { id: 'quarterly', label: 'Quarterly (Save up to 17%)' },
             ].map((option) => {
               const active = billing === option.id;
               return (
@@ -36,37 +40,21 @@ export default function PricingPlans() {
                   key={option.id}
                   type="button"
                   onClick={() => setBilling(option.id)}
-                  className={`relative min-h-[40px] rounded-full px-5 py-2 text-xs font-bold transition-colors ${
-                    active ? 'text-[#0b0b0d]' : 'text-[#9ca3af] hover:text-[#f3f4f6]'
+                  className={`min-h-[40px] rounded px-4 py-1.5 text-xs font-bold transition-colors ${
+                    active
+                      ? 'bg-[#dc2626] text-[#efece6]'
+                      : 'text-[#9ca3af] hover:text-[#efece6]'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="billing-toggle-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-[#f59e0b]"
-                    />
-                  )}
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
-                    <span>{option.label}</span>
-                    {option.badge && (
-                      <span
-                        className={`text-[11px] font-bold ${
-                          active ? 'text-[#0b0b0d]/80' : 'text-[#f59e0b]'
-                        }`}
-                      >
-                        {option.badge}
-                      </span>
-                    )}
-                  </span>
+                  {option.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* 3-Column Pricing Grid with Solid #F59E0B Center Tier */}
-        <div className="mt-12 grid items-stretch gap-6 md:grid-cols-3">
+        {/* Full-Width Stacked Horizontal Membership Pass Rows */}
+        <div className="mt-10 space-y-4">
           {gymConfig.plans.map((plan, idx) => {
             const tier = plan[billing];
             const enquireUrl = buildPlanWhatsAppUrl(
@@ -82,88 +70,73 @@ export default function PricingPlans() {
             return (
               <motion.article
                 key={plan.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                whileHover={{ y: -5 }}
-                className={`relative flex flex-col justify-between rounded-3xl border p-7 ${
-                  plan.featured
-                    ? 'border-[#f59e0b] bg-[#f59e0b] text-[#0b0b0d] shadow-[0_20px_50px_rgba(245,158,11,0.2)] md:-my-3 md:py-9'
-                    : 'border-[#262832] bg-[#121318] text-[#f3f4f6]'
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className={`grid items-center gap-6 rounded-xl border border-[#272a30] bg-[#17191c] p-6 lg:grid-cols-12 lg:p-7 ${
+                  plan.popular ? 'border-l-4 border-l-[#dc2626]' : ''
                 }`}
               >
-                <div>
-                  <h3 className="font-display text-3xl tracking-wide uppercase">
-                    {plan.name}
-                  </h3>
-                  <p
-                    className={`mt-1.5 text-sm ${
-                      plan.featured ? 'text-[#0b0b0d]/80' : 'text-[#9ca3af]'
-                    }`}
-                  >
-                    {plan.subtitle}
-                  </p>
-
-                  <div className="mt-6 flex items-baseline gap-1.5">
-                    <span className="font-display text-5xl tracking-tight sm:text-6xl">
-                      {tier.price}
-                    </span>
-                    <span
-                      className={`text-xs font-semibold ${
-                        plan.featured ? 'text-[#0b0b0d]/75' : 'text-[#9ca3af]'
-                      }`}
-                    >
-                      {tier.suffix}
-                    </span>
+                {/* Left: Plan Name + Short Tagline */}
+                <div className="lg:col-span-4">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="font-display text-3xl font-extrabold tracking-wide text-[#efece6] uppercase">
+                      {plan.name}
+                    </h3>
+                    {plan.popular && (
+                      <span className="rounded border border-[#dc2626]/40 bg-[#dc2626]/15 px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-[#dc2626] uppercase">
+                        Most Chosen
+                      </span>
+                    )}
                   </div>
-                  <p
-                    className={`mt-1 text-xs font-medium ${
-                      plan.featured ? 'text-[#0b0b0d]/75' : 'text-[#9ca3af]'
-                    }`}
-                  >
-                    {tier.note}
-                  </p>
-
-                  <ul
-                    className={`mt-6 space-y-3 border-t pt-6 ${
-                      plan.featured ? 'border-[#0b0b0d]/15' : 'border-[#262832]'
-                    }`}
-                  >
-                    {plan.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className={`flex items-start gap-2.5 text-sm font-medium ${
-                          plan.featured ? 'text-[#0b0b0d]' : 'text-[#e5e7eb]'
-                        }`}
-                      >
-                        <Check
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            plan.featured ? 'text-[#0b0b0d]' : 'text-[#f59e0b]'
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-1.5 text-sm text-[#9ca3af]">{plan.tagline}</p>
                 </div>
 
-                <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  href={enquireUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold tracking-wider uppercase transition-colors ${
-                    plan.featured
-                      ? 'bg-[#0b0b0d] text-[#f3f4f6] hover:bg-[#1a1c23]'
-                      : 'border border-[#2f323e] bg-[#1a1c23] text-[#f3f4f6] hover:border-[#f59e0b] hover:bg-[#f59e0b] hover:text-[#0b0b0d]'
-                  }`}
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Enquire on WhatsApp</span>
-                </motion.a>
+                {/* Middle: Key Perks */}
+                <ul className="space-y-2 border-y border-[#272a30] py-4 lg:col-span-4 lg:border-x lg:border-y-0 lg:px-6 lg:py-0">
+                  {plan.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-2.5 text-sm text-[#efece6]/90"
+                    >
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#dc2626]"
+                        aria-hidden="true"
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Right: Bold INR Price + WhatsApp CTA */}
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center lg:col-span-4 lg:flex-col lg:items-end xl:flex-row xl:items-center">
+                  <div className="lg:text-right xl:text-left">
+                    <div className="flex items-baseline gap-1">
+                      <span className="font-display text-4xl font-extrabold tracking-tight text-[#efece6] sm:text-5xl">
+                        {tier.price}
+                      </span>
+                      <span className="text-xs font-medium text-[#9ca3af]">
+                        {tier.suffix}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-[#9ca3af]">{tier.note}</p>
+                  </div>
+
+                  <a
+                    href={enquireUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-xs font-bold tracking-wider uppercase transition-colors ${
+                      plan.popular
+                        ? 'bg-[#dc2626] text-[#efece6] hover:bg-[#b91c1c]'
+                        : 'border border-[#272a30] bg-[#101113] text-[#efece6] hover:border-[#dc2626] hover:text-[#dc2626]'
+                    }`}
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Enquire on WhatsApp</span>
+                  </a>
+                </div>
               </motion.article>
             );
           })}

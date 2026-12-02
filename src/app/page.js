@@ -9,7 +9,7 @@ import MobileStickyBar from '../components/MobileStickyBar';
 
 export default function HomePage() {
   return (
-    <div className="min-h-dvh overflow-x-hidden bg-[#0b0b0d] text-[#f3f4f6]">
+    <div className="min-h-dvh overflow-x-hidden bg-[#101113] text-[#efece6]">
       <Navbar />
       <main>
         <Hero />
