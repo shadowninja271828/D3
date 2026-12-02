@@ -74,12 +74,12 @@ export default function PricingPlans() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className={`grid items-center gap-6 rounded-xl border border-[#272a30] bg-[#17191c] p-6 lg:grid-cols-12 lg:p-7 ${
+                className={`grid grid-cols-1 gap-5 overflow-hidden rounded-xl border border-[#272a30] bg-[#17191c] p-6 lg:grid-cols-12 lg:items-center lg:gap-6 lg:p-7 ${
                   plan.popular ? 'border-l-4 border-l-[#dc2626]' : ''
                 }`}
               >
-                {/* Left: Plan Name + Short Tagline */}
-                <div className="lg:col-span-4">
+                {/* Plan Title & Subtitle */}
+                <div className="min-w-0 lg:col-span-3">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <h3 className="font-display text-3xl font-extrabold tracking-wide text-[#efece6] uppercase">
                       {plan.name}
@@ -93,8 +93,8 @@ export default function PricingPlans() {
                   <p className="mt-1.5 text-sm text-[#9ca3af]">{plan.tagline}</p>
                 </div>
 
-                {/* Middle: Key Perks */}
-                <ul className="space-y-2 border-y border-[#272a30] py-4 lg:col-span-4 lg:border-x lg:border-y-0 lg:px-6 lg:py-0">
+                {/* Feature Checklist */}
+                <ul className="min-w-0 space-y-2 border-y border-[#272a30] py-4 lg:col-span-4 lg:border-x lg:border-y-0 lg:px-6 lg:py-0">
                   {plan.features.map((feature) => (
                     <li
                       key={feature}
@@ -109,25 +109,28 @@ export default function PricingPlans() {
                   ))}
                 </ul>
 
-                {/* Right: Bold INR Price + WhatsApp CTA */}
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center lg:col-span-4 lg:flex-col lg:items-end xl:flex-row xl:items-center">
-                  <div className="lg:text-right xl:text-left">
-                    <div className="flex items-baseline gap-1">
-                      <span className="font-display text-4xl font-extrabold tracking-tight text-[#efece6] sm:text-5xl">
-                        {tier.price}
-                      </span>
-                      <span className="text-xs font-medium text-[#9ca3af]">
-                        {tier.suffix}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-[#9ca3af]">{tier.note}</p>
+                {/* Price & Billing Note */}
+                <div className="min-w-0 lg:col-span-2">
+                  <div className="flex flex-wrap items-baseline gap-1">
+                    <span className="font-display text-4xl font-extrabold tracking-tight text-[#efece6]">
+                      {tier.price}
+                    </span>
+                    <span className="text-xs font-medium text-[#9ca3af]">
+                      {tier.suffix}
+                    </span>
                   </div>
+                  <p className="mt-1 text-xs leading-snug text-[#9ca3af]">
+                    {tier.note}
+                  </p>
+                </div>
 
+                {/* WhatsApp CTA Button */}
+                <div className="flex min-w-0 lg:col-span-3 lg:justify-end">
                   <a
                     href={enquireUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-xs font-bold tracking-wider uppercase transition-colors ${
+                    className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-bold tracking-wide whitespace-nowrap uppercase transition-colors lg:w-auto ${
                       plan.popular
                         ? 'bg-[#dc2626] text-[#efece6] hover:bg-[#b91c1c]'
                         : 'border border-[#272a30] bg-[#101113] text-[#efece6] hover:border-[#dc2626] hover:text-[#dc2626]'
