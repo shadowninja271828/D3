@@ -1,41 +1,36 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display), sans-serif;
+  --font-display: var(--font-display), Impact, sans-serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 :root {
-  --bg-obsidian: #0a0b0e;
-  --bg-iron: #12141a;
-  --bg-panel: #181b23;
-  --border-hairline: #232732;
-  --text-bone: #f2efe9;
-  --text-muted: #8f96a3;
-  --accent-ember: #ea580c;
-  --accent-gold: #d97706;
-  --accent-crimson: #991b1b;
+  --bg-obsidian: #0b0b0d;
+  --bg-surface: #121318;
+  --bg-elevated: #1a1c23;
+  --border-subtle: #262832;
+  --text-primary: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent-amber: #f59e0b;
+  --accent-amber-hover: #d97706;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-obsidian);
-  color: var(--text-bone);
+  color: var(--text-primary);
 }
 
 body {
   background-color: var(--bg-obsidian);
-  color: var(--text-bone);
+  color: var(--text-primary);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {
-  font-family: var(--font-display), sans-serif;
-}
-
-.font-mono-tech {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-display), Impact, sans-serif;
+  letter-spacing: 0.02em;
 }

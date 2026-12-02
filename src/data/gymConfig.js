@@ -6,28 +6,27 @@ export const gymConfig = {
   name: 'Royal Fitness',
   localName: 'রয়্যাল ফিটনেস',
   shortName: 'Royal Fitness',
+  eyebrow: 'NOW ENROLLING · CHAMPADANGA',
+  heroLines: ['TRAIN HARD.', 'BUILD REAL.', 'STAY STRONG.'],
   tagline: 'Strength, cardio, and guided floor training on College Road, Champadanga.',
-  heroSubhead:
-    'Built for lifters and beginners who show up consistently. Commercial free weights, full cardio deck, and attentive floor coaches open until 11:30 PM.',
+  heroDescription:
+    'College Road’s dedicated strength and conditioning floor in Champadanga. Heavy free weights, commercial cardio, and attentive coaches open daily until 11:30 PM.',
   demoNotice: 'Demo showcase — contact numbers and social handles shown are non-active placeholders.',
 
   branding: {
     logo: withBasePath('/images/royal-fitness-logo.jpg'),
-    heroImage: withBasePath('/images/hero-gym.jpg'),
-    heroImageAlt: 'Royal Fitness Champadanga strength and cardio training floor',
-    heroFallbackHighlights: [
-      { label: 'Strength Floor', detail: 'Olympic racks, barbells & 2.5–40 kg dumbbells' },
-      { label: 'Cardio Deck', detail: 'Commercial treadmills, bikes & conditioning zone' },
-      { label: 'Floor Coaching', detail: 'Supportive trainers for form & progressive splits' },
-      { label: 'Late Hours', detail: 'Open morning & evening shifts till 11:30 PM' },
-    ],
+    heroImage:
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
+    heroImageAlt: 'Athlete gripping a loaded barbell in a dark strength gym',
   },
 
-  heroStats: [
-    { index: '01', value: '4.9 ★', label: '232 Google Reviews' },
-    { index: '02', value: '11:30 PM', label: 'Late Evening Closing' },
-    { index: '03', value: '₹625/mo', label: 'Starting Annual Rate' },
-    { index: '04', value: 'COLLEGE RD', label: 'Champadanga · 712401' },
+  highlightTags: [
+    'STRENGTH TRAINING',
+    'FREE WEIGHTS',
+    'FAT LOSS',
+    'CONDITIONING',
+    'PERSONAL COACHING',
+    'DIET GUIDANCE',
   ],
 
   contact: {
@@ -47,7 +46,7 @@ export const gymConfig = {
     googleMapsUrl: 'https://maps.app.goo.gl/oDvhSvVhMQURyAA88',
     mapEmbedUrl:
       'https://www.google.com/maps?q=Royal+Fitness+College+Road+Champadanga+West+Bengal+712401&output=embed',
-    coordinatesLabel: 'HOOGHLY · WEST BENGAL · 712401',
+    coordinatesLabel: 'CHAMPADANGA · HOOGHLY · 712401',
   },
 
   hours: {
@@ -69,72 +68,77 @@ export const gymConfig = {
   facilities: [
     {
       id: 'strength',
-      code: '01',
       icon: 'Dumbbell',
-      title: 'Strength & Free Weights',
-      spec: 'Racks · Olympic Bars · 2.5–40 kg Dumbbells',
-      description:
-        'Full dumbbell racks, Olympic barbells, squat racks, and plate-loaded machines kept clean and serviceable.',
+      title: 'Strength Training',
+      pill: 'Included',
+      image:
+        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80',
+      description: 'Squat racks, Olympic bars, and plate-loaded machines built for heavy progression.',
     },
     {
-      id: 'cardio',
-      code: '02',
+      id: 'free-weights',
+      icon: 'Weight',
+      title: 'Free Weights Floor',
+      pill: 'Included',
+      image:
+        'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=80',
+      description: 'Full dumbbell racks, adjustable benches, and cable stations kept clean and ready.',
+    },
+    {
+      id: 'fat-loss',
       icon: 'Activity',
-      title: 'Cardio & Conditioning',
-      spec: 'Commercial Treadmills · Rowers · Bikes',
-      description:
-        'Commercial treadmills, cross-trainers, and rowing machines maintained for daily endurance and fat-loss work.',
+      title: 'Cardio & Fat Loss',
+      pill: 'Included',
+      image:
+        'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1000&q=80',
+      description: 'Commercial treadmills, upright bikes, and structured calorie-burn conditioning.',
+    },
+    {
+      id: 'conditioning',
+      icon: 'Flame',
+      title: 'Functional & Core',
+      pill: 'Included',
+      image:
+        'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1000&q=80',
+      description: 'Kettlebells, mobility drills, and core conditioning for real-world stamina.',
     },
     {
       id: 'coaching',
-      code: '03',
       icon: 'Users',
-      title: 'Supportive Floor Coaching',
-      spec: 'Form Correction · Beginner Splits · Spotting',
-      description:
-        'Approachable trainers on the floor to correct posture, guide beginners, and build progressive weekly splits.',
+      title: 'Personal Coaching',
+      pill: 'from ₹1,500/mo',
+      image:
+        'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=80',
+      description: 'Hands-on form correction, beginner onboarding, and 1-on-1 strength coaching.',
     },
     {
-      id: 'functional',
-      code: '04',
-      icon: 'Flame',
-      title: 'Functional & Core Zone',
-      spec: 'Kettlebells · Bands · Mobility Floor',
-      description:
-        'Dedicated space for kettlebells, resistance bands, mobility drills, and bodyweight conditioning.',
-    },
-    {
-      id: 'online',
-      code: '05',
-      icon: 'MonitorPlay',
-      title: 'Online Classes Support',
-      spec: 'Remote Guided Sessions · Home Fallback',
-      description:
-        'Guided remote workout sessions for travel or busy days when you cannot make it to the College Road floor.',
-    },
-    {
-      id: 'nutrition',
-      code: '06',
+      id: 'diet',
       icon: 'ClipboardList',
-      title: 'Diet & Routine Guidance',
-      spec: 'Bengali Home Meals · Workout Logs',
-      description:
-        'Practical home-friendly meal charts and progressive workout logs tailored to fat loss or lean muscle gain.',
+      title: 'Diet Guidance',
+      pill: 'Included in 3M+',
+      image:
+        'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=80',
+      description: 'Practical Bengali-home-friendly nutrition charts tailored to your weekly routine.',
     },
   ],
 
   plans: [
     {
-      id: 'monthly',
-      code: 'PLAN 01',
-      name: 'Monthly',
-      duration: '1 Month',
-      price: '₹800',
-      monthlyRate: 800,
-      effectiveLabel: '₹800 / mo',
-      savingsLabel: 'Standard flexible rate',
-      barPercent: 100,
-      summary: 'Month-to-month access with zero long-term commitment.',
+      id: 'starter',
+      name: 'STARTER',
+      subtitle: 'Full gym floor access to build a steady habit.',
+      monthly: {
+        price: '₹800',
+        duration: '1 Month',
+        suffix: '/month',
+        note: 'Billed monthly · Zero joining fee',
+      },
+      quarterly: {
+        price: '₹700',
+        duration: '3 Months (₹2,100)',
+        suffix: '/month',
+        note: '₹2,100 billed quarterly · Save 12%',
+      },
       features: [
         'Full strength & cardio floor access',
         'Morning & evening shift flexibility',
@@ -144,40 +148,50 @@ export const gymConfig = {
       featured: false,
     },
     {
-      id: 'quarterly',
-      code: 'PLAN 02',
-      name: 'Quarterly',
-      duration: '3 Months',
-      price: '₹2,100',
-      monthlyRate: 700,
-      effectiveLabel: '₹700 / mo',
-      savingsLabel: 'Save 12% vs monthly',
-      barPercent: 87,
-      summary: 'Structured 90-day training block to build measurable habits.',
+      id: 'pro',
+      name: 'ROYAL PRO',
+      subtitle: 'Guided training splits + nutrition for faster results.',
+      monthly: {
+        price: '₹1,200',
+        duration: '1 Month',
+        suffix: '/month',
+        note: 'Billed monthly · Zero joining fee',
+      },
+      quarterly: {
+        price: '₹1,000',
+        duration: '3 Months (₹3,000)',
+        suffix: '/month',
+        note: '₹3,000 billed quarterly · Save 17%',
+      },
       features: [
-        'Everything in Monthly floor access',
-        'Structured 12-week workout split',
+        'Everything in Starter floor access',
+        'Personalised 12-week workout split',
         'Home-friendly diet guidance chart',
-        'Monthly progress & posture check-in',
+        'Monthly progress & form check-in',
       ],
       featured: true,
     },
     {
-      id: 'annual',
-      code: 'PLAN 03',
-      name: 'Annual',
-      duration: '12 Months',
-      price: '₹7,500',
-      monthlyRate: 625,
-      effectiveLabel: '₹625 / mo',
-      savingsLabel: 'Save 22% vs monthly',
-      barPercent: 78,
-      summary: 'Lowest effective monthly fee for year-round consistency.',
+      id: 'elite',
+      name: 'PERSONAL COACHING',
+      subtitle: 'Dedicated coach supervision every session.',
+      monthly: {
+        price: '₹2,200',
+        duration: '1 Month',
+        suffix: '/month',
+        note: 'Billed monthly · Priority slots',
+      },
+      quarterly: {
+        price: '₹1,900',
+        duration: '3 Months (₹5,700)',
+        suffix: '/month',
+        note: '₹5,700 billed quarterly · Save 14%',
+      },
       features: [
-        'Unlimited floor access all year',
-        'Quarterly body & strength check-ins',
-        'Priority online class & routine support',
-        'Updated diet & split adjustments',
+        'Everything in Royal Pro',
+        'Dedicated 1-on-1 floor coaching',
+        'Weekly body & strength tracking',
+        'Online workout support on travel days',
       ],
       featured: false,
     },

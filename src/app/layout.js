@@ -1,25 +1,17 @@
-import { JetBrains_Mono, Oswald, Plus_Jakarta_Sans } from 'next/font/google';
+import { Anton, Inter } from 'next/font/google';
 import './globals.css';
 import { gymConfig } from '../data/gymConfig';
 
-const oswald = Oswald({
-  weight: ['500', '600', '700'],
+const anton = Anton({
+  weight: '400',
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  weight: ['400', '500', '600', '700'],
+const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  weight: ['400', '500', '600'],
-  subsets: ['latin'],
-  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -30,11 +22,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${oswald.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="min-h-dvh bg-[#0a0b0e] font-sans text-[#f2efe9] antialiased selection:bg-[#ea580c] selection:text-[#f2efe9]">
+    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
+      <body className="min-h-dvh bg-[#0b0b0d] font-sans text-[#f3f4f6] antialiased selection:bg-[#f59e0b] selection:text-[#0b0b0d]">
         {children}
       </body>
     </html>

@@ -1,88 +1,115 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
+  ArrowRight,
   ClipboardList,
   Dumbbell,
   Flame,
-  MonitorPlay,
   Users,
+  Weight,
 } from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
 
 const iconMap = {
   Dumbbell,
+  Weight,
   Activity,
-  Users,
   Flame,
-  MonitorPlay,
+  Users,
   ClipboardList,
 };
+
+function ProgramCard({ item, index }) {
+  const [imgError, setImgError] = useState(false);
+  const Icon = iconMap[item.icon] || Dumbbell;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.45, delay: index * 0.06 }}
+      whileHover={{ y: -5 }}
+      className="group overflow-hidden rounded-2xl border border-[#262832] bg-[#121318] transition-colors hover:border-[#f59e0b]/70"
+    >
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1a1c23]">
+        {!imgError ? (
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-[#1a1c23] text-[#f59e0b]">
+            <Icon className="h-10 w-10" aria-hidden="true" />
+          </div>
+        )}
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121318] via-transparent to-black/25" />
+
+        {/* Top-Left Signal Amber Icon Badge */}
+        <div className="absolute top-3.5 left-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#f59e0b] text-[#0b0b0d] shadow-md">
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </div>
+
+        {/* Top-Right Price / Included Pill */}
+        <span className="absolute top-3.5 right-3.5 rounded-full border border-white/10 bg-[#0b0b0d]/85 px-3 py-1 text-[11px] font-semibold text-[#f3f4f6] backdrop-blur-sm">
+          {item.pill}
+        </span>
+      </div>
+
+      <div className="p-5">
+        <h3 className="font-display text-2xl tracking-wide text-[#f3f4f6] uppercase">
+          {item.title}
+        </h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#9ca3af]">
+          {item.description}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
 
 export default function Facilities() {
   return (
     <section
       id="programs"
-      className="scroll-mt-20 border-b border-[#232732] bg-[#0a0b0e] py-16 sm:py-24"
+      className="scroll-mt-20 border-b border-[#262832] bg-[#0b0b0d] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#232732] pb-8 md:flex-row md:items-end">
-          <div>
-            <p className="font-mono-tech text-xs tracking-[0.22em] text-[#d97706] uppercase">
-              01 // TRAINING FLOOR
-            </p>
-            <h2 className="font-display mt-2 text-4xl font-bold tracking-tight text-[#f2efe9] uppercase sm:text-5xl">
-              SIX ZONES. <span className="text-[#ea580c]">ONE STANDARD.</span>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#f59e0b] uppercase">
+              <span className="h-[2px] w-7 bg-[#f59e0b]" aria-hidden="true" />
+              <span>What We Train</span>
+            </div>
+            <h2 className="font-display mt-3 text-4xl leading-none text-[#f3f4f6] uppercase sm:text-6xl">
+              SIX WAYS TO <span className="text-[#f59e0b]">BUILD REAL STRENGTH.</span>
             </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#9ca3af] sm:text-base">
+              Clean equipment, supportive floor coaches, and structured routines built for everyday progress on College Road.
+            </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#8f96a3]">
-            Clean, serviceable equipment and supportive floor coaching built for everyday consistency.
-          </p>
+
+          <a
+            href="#plans"
+            className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#2f323e] bg-[#121318] px-5 py-2.5 text-xs font-bold tracking-wider text-[#f3f4f6] uppercase transition-colors hover:border-[#f59e0b] hover:text-[#f59e0b]"
+          >
+            <span>See Pricing</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Crisp Matte Dark Cards (#161920) with lucide-react icons — zero photos */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {gymConfig.facilities.map((zone, idx) => {
-            const Icon = iconMap[zone.icon] || Dumbbell;
-
-            return (
-              <motion.article
-                key={zone.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-                whileHover={{ y: -4 }}
-                className="flex flex-col justify-between border border-[#232732] bg-[#161920] p-6 transition-colors hover:border-[#ea580c]/70"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center border border-[#232732] bg-[#0f1115] text-[#ea580c]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono-tech text-xs tracking-[0.18em] text-[#d97706]">
-                      {zone.code}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display mt-5 text-2xl font-bold tracking-wide text-[#f2efe9] uppercase">
-                    {zone.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-relaxed text-[#9ca3af]">
-                    {zone.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 border-t border-[#232732] pt-3.5">
-                  <p className="font-mono-tech text-[11px] tracking-[0.12em] text-[#8f96a3] uppercase">
-                    {zone.spec}
-                  </p>
-                </div>
-              </motion.article>
-            );
-          })}
+        {/* Static 3-Column Desktop / 1-Column Mobile Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {gymConfig.facilities.map((item, idx) => (
+            <ProgramCard key={item.id} item={item} index={idx} />
+          ))}
         </div>
       </div>
     </section>

@@ -2,15 +2,15 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
+import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const navLinks = [
-  { num: '01', href: '#programs', label: 'Floor' },
-  { num: '02', href: '#plans', label: 'Plans' },
-  { num: '03', href: '#reviews', label: 'Reviews' },
-  { num: '04', href: '#location', label: 'Visit' },
+  { href: '#home', label: 'Home' },
+  { href: '#programs', label: 'Programs' },
+  { href: '#plans', label: 'Pricing' },
+  { href: '#location', label: 'Location' },
 ];
 
 export default function Navbar() {
@@ -23,68 +23,75 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#232732] bg-[#0a0b0e]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#262832]/80 bg-[#0b0b0d]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <a
           href="#home"
-          className="flex min-h-[44px] items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ea580c]"
+          className="flex min-h-[44px] items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
         >
-          <div className="h-9 w-9 shrink-0 overflow-hidden border border-[#d97706]/50 bg-[#12141a]">
+          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[#f59e0b]/45 bg-[#121318]">
             {!logoError ? (
               <img
                 src={gymConfig.branding.logo}
-                alt={`${gymConfig.name} emblem`}
+                alt={`${gymConfig.name} logo`}
                 className="h-full w-full object-cover"
                 onError={() => setLogoError(true)}
               />
             ) : (
-              <span className="font-display flex h-full w-full items-center justify-center text-sm font-bold text-[#ea580c]">
+              <span className="font-display flex h-full w-full items-center justify-center text-base text-[#f59e0b]">
                 RF
               </span>
             )}
           </div>
           <div className="leading-none">
-            <span className="font-display block text-lg font-bold tracking-[0.12em] text-[#f2efe9] uppercase">
-              {gymConfig.name}
+            <span className="font-display block text-lg tracking-wider text-[#f3f4f6] uppercase">
+              ROYAL
             </span>
-            <span className="font-mono-tech mt-0.5 block text-[10px] tracking-[0.2em] text-[#8f96a3] uppercase">
-              CHAMPADANGA
+            <span className="block text-[10px] font-bold tracking-[0.26em] text-[#f59e0b] uppercase">
+              FITNESS
             </span>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#8f96a3] uppercase transition-colors hover:text-[#f2efe9]"
+              className="group relative inline-flex min-h-[44px] items-center text-sm font-medium text-[#9ca3af] transition-colors hover:text-[#f3f4f6]"
             >
-              <span className="font-mono-tech text-[10px] text-[#d97706] transition-colors group-hover:text-[#ea580c]">
-                {link.num}
-              </span>
               <span>{link.label}</span>
+              <span className="absolute right-0 bottom-2 left-0 h-[2px] origin-left scale-x-0 bg-[#f59e0b] transition-transform duration-200 group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <a
+            href={gymConfig.contact.phoneHref}
+            aria-label={`Call ${gymConfig.name}`}
+            className="hidden h-11 w-11 items-center justify-center rounded-full border border-[#262832] bg-[#121318] text-[#f3f4f6] transition-colors hover:border-[#f59e0b] hover:text-[#f59e0b] sm:inline-flex"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+          </a>
+
+          <motion.a
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             href={trialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-[44px] items-center gap-2 border border-[#ea580c] bg-[#ea580c] px-4 py-2 text-xs font-bold tracking-[0.14em] text-[#f2efe9] uppercase transition-colors hover:bg-[#c2410c] sm:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 rounded-full bg-[#f59e0b] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#0b0b0d] uppercase transition-colors hover:bg-[#d97706] sm:inline-flex"
           >
-            <span>Free Trial</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            <span>Book Free Trial</span>
+          </motion.a>
 
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center border border-[#232732] bg-[#12141a] text-[#f2efe9] transition-colors hover:border-[#ea580c] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#262832] bg-[#121318] text-[#f3f4f6] transition-colors hover:border-[#f59e0b] md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -98,20 +105,17 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-[#232732] bg-[#12141a] md:hidden"
+            className="overflow-hidden border-t border-[#262832] bg-[#121318] md:hidden"
           >
-            <nav className="flex flex-col px-4 py-3" aria-label="Mobile navigation">
+            <nav className="flex flex-col gap-1 px-4 py-3" aria-label="Mobile navigation">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-[46px] items-center justify-between border-b border-[#232732]/70 text-xs font-semibold tracking-[0.16em] text-[#f2efe9] uppercase last:border-b-0"
+                  className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#f3f4f6] transition-colors hover:bg-[#1a1c23]"
                 >
-                  <span>{link.label}</span>
-                  <span className="font-mono-tech text-[11px] text-[#d97706]">
-                    {link.num}
-                  </span>
+                  {link.label}
                 </a>
               ))}
               <a
@@ -119,10 +123,10 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="mt-3 flex min-h-[46px] items-center justify-center gap-2 bg-[#ea580c] px-4 py-2.5 text-xs font-bold tracking-[0.14em] text-[#f2efe9] uppercase"
+                className="mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#f59e0b] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#0b0b0d] uppercase transition-colors hover:bg-[#d97706]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Book Free Trial on WhatsApp</span>
+                <span>Book Free Trial</span>
               </a>
             </nav>
           </motion.div>
