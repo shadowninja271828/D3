@@ -7,19 +7,29 @@ export const gymConfig = {
   shortName: 'Royal Fitness',
   tagline: 'Strength, cardio, and guided floor training on College Road, Champadanga.',
   heroHeadline: {
-    lead: 'BUILT FOR',
-    accent: 'REAL STRENGTH',
-    tail: 'IN CHAMPADANGA.',
+    lead: 'BUILT FOR THOSE WHO',
+    accent: 'SHOW UP EVERY DAY.',
   },
   heroPitch:
-    'Well-maintained free weights, commercial cardio machines, and supportive floor coaches on College Road—open morning and late evening until 11:30 PM.',
+    'Commercial free weights, full cardio deck, and supportive floor coaches on College Road, Champadanga—open morning and late evening until 11:30 PM.',
   demoNotice: 'Demo showcase — contact numbers and social handles shown are non-active placeholders.',
 
   branding: {
     logo: withBasePath('/images/royal-fitness-logo.jpg'),
     heroImage:
       'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80',
-    heroImageAlt: 'Royal Fitness dark iron strength and conditioning floor',
+    heroImageAlt: 'Royal Fitness dark strength and conditioning training floor',
+    quoteImage:
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=80',
+    quoteImageAlt: 'Athlete preparing for a heavy barbell lift in a dark gym',
+  },
+
+  standardQuote: {
+    eyebrow: 'THE ROYAL FITNESS STANDARD',
+    quote:
+      "YOUR BODY CAN STAND ALMOST ANYTHING. IT'S YOUR MIND YOU HAVE TO CONVINCE.",
+    author: 'ROYAL FITNESS COACHING TEAM',
+    role: 'College Road, Champadanga · Open till 11:30 PM',
   },
 
   contact: {
@@ -27,7 +37,7 @@ export const gymConfig = {
     phoneHref: 'tel:+919800000000',
     whatsappNumber: '919800000000',
     defaultTrialMessage:
-      'Hi Royal Fitness, I would like to book a free trial session at your College Road, Champadanga branch.',
+      'Hi Royal Fitness, I would like to book my free trial session at your College Road, Champadanga branch.',
     instagramHandle: '@royalfitness.champadanga',
     instagramUrl: 'https://instagram.com/royalfitness.champadanga',
   },
@@ -58,120 +68,97 @@ export const gymConfig = {
       'Members consistently highlight the well-maintained cardio and weight-training equipment, supportive trainers, motivating floor atmosphere, and affordable fees.',
   },
 
-  featuredPrograms: [
+  trainingWays: [
     {
       id: 'strength',
-      icon: 'Dumbbell',
-      title: 'Strength & Free Weights',
-      eyebrow: 'PRIMARY FLOOR',
-      image:
-        'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80',
+      number: '01',
+      tag: 'POWER',
+      title: 'STRENGTH TRAINING',
       description:
-        'Squat racks, Olympic barbells, full dumbbell racks, and plate-loaded stations maintained for steady progressive overload.',
+        'Build real-world power with progressive free-weight programs, squat racks, dumbbells, and coaches who know when to push.',
+    },
+    {
+      id: 'conditioning',
+      number: '02',
+      tag: 'ENDURANCE',
+      title: 'CONDITIONING',
+      description:
+        'Move faster and last longer through commercial cardio machines, fat-loss circuits, and functional conditioning built for daily stamina.',
     },
     {
       id: 'coaching',
-      icon: 'Users',
-      title: 'Personal Coaching',
-      eyebrow: 'GUIDED TRAINING',
-      image:
-        'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=80',
+      number: '03',
+      tag: 'FOCUS',
+      title: 'PERSONAL COACHING',
       description:
-        'Attentive floor trainers who correct posture, spot heavy sets, and structure practical weekly splits for beginners and regulars.',
-    },
-  ],
-
-  compactPrograms: [
-    {
-      id: 'cardio',
-      icon: 'Activity',
-      title: 'Cardio & Conditioning',
-      description:
-        'Commercial treadmills, upright bikes, and endurance circuits for daily heart health and stamina.',
-    },
-    {
-      id: 'mobility',
-      icon: 'Flame',
-      title: 'Fat Loss & Mobility',
-      description:
-        'Structured calorie-burn routines, kettlebell work, and core mobility drills without joint strain.',
-    },
-    {
-      id: 'diet',
-      icon: 'ClipboardList',
-      title: 'Diet & Routine Guidance',
-      description:
-        'Home-friendly Bengali meal plans and clear workout logs tailored to sustainable body recomposition.',
+        'A one-to-one training and home-friendly diet plan engineered around your body, your College Road shift schedule, and your exact goal.',
     },
   ],
 
   plans: [
     {
-      id: 'starter',
-      name: 'Starter',
-      tagline: 'Full floor access to build a steady weekly habit.',
+      id: 'foundation',
+      name: 'FOUNDATION',
+      ctaLabel: 'CHOOSE FOUNDATION',
+      tagline: 'Everything you need to build consistency.',
       monthly: {
-        price: '₹800',
+        price: '800',
         duration: '1 Month',
-        suffix: '/month',
-        note: 'Billed monthly · Zero joining fee',
+        suffix: '/ month',
       },
       quarterly: {
-        price: '₹700',
+        price: '700',
         duration: '3 Months (₹2,100)',
-        suffix: '/month',
-        note: '₹2,100 billed quarterly · Save 12%',
+        suffix: '/ month',
       },
       features: [
-        'Full strength & cardio floor access',
+        'Full gym floor & cardio access',
         'Morning & evening shift flexibility',
         'On-floor trainer form assistance',
       ],
       popular: false,
     },
     {
-      id: 'royal-pro',
-      name: 'Royal Pro',
-      tagline: 'Structured training splits plus practical nutrition guidance.',
+      id: 'all-access',
+      name: 'ALL ACCESS',
+      ctaLabel: 'CHOOSE ALL ACCESS',
+      tagline: 'For members ready to train without limits.',
       monthly: {
-        price: '₹1,200',
+        price: '1,200',
         duration: '1 Month',
-        suffix: '/month',
-        note: 'Billed monthly · Zero joining fee',
+        suffix: '/ month',
       },
       quarterly: {
-        price: '₹1,000',
+        price: '1,000',
         duration: '3 Months (₹3,000)',
-        suffix: '/month',
-        note: '₹3,000 billed quarterly · Save 17%',
+        suffix: '/ month',
       },
       features: [
-        'Everything in Starter floor access',
-        'Personalised 12-week workout split',
-        'Home-friendly diet chart & monthly check-in',
+        'Unlimited strength & cardio floor',
+        'Structured 12-week workout split',
+        'Home-friendly diet & monthly review',
       ],
       popular: true,
     },
     {
-      id: 'coaching-1on1',
-      name: '1-on-1 Coaching',
-      tagline: 'Dedicated trainer supervision during every workout session.',
+      id: 'performance',
+      name: 'PERFORMANCE',
+      ctaLabel: 'CHOOSE PERFORMANCE',
+      tagline: 'Maximum accountability. Maximum progress.',
       monthly: {
-        price: '₹2,200',
+        price: '2,200',
         duration: '1 Month',
-        suffix: '/month',
-        note: 'Billed monthly · Priority shift slots',
+        suffix: '/ month',
       },
       quarterly: {
-        price: '₹1,900',
+        price: '1,900',
         duration: '3 Months (₹5,700)',
-        suffix: '/month',
-        note: '₹5,700 billed quarterly · Save 14%',
+        suffix: '/ month',
       },
       features: [
-        'Everything in Royal Pro',
-        'Dedicated 1-on-1 floor coaching & spotting',
-        'Weekly body & strength progress tracking',
+        'Everything in All Access',
+        'Dedicated 1-on-1 floor coaching',
+        'Weekly body & strength tracking',
       ],
       popular: false,
     },
@@ -180,13 +167,15 @@ export const gymConfig = {
   reviews: [
     {
       id: 'rev-1',
+      initials: 'SM',
       author: 'Sayan Mukherjee',
       rating: 5,
-      context: 'Regular Member · Strength & Cardio',
-      text: 'Well-maintained machines and plenty of weights even during evening peak hours. Trainers actually pay attention to posture instead of leaving beginners on their own.',
+      context: 'Member since 2023 · Strength & Cardio',
+      text: 'I came in wanting to build consistency after college. Twelve months later, the well-maintained machines and attentive trainers helped me lift heavier and stay disciplined every single week.',
     },
     {
       id: 'rev-2',
+      initials: 'PD',
       author: 'Priyanka Das',
       rating: 5,
       context: 'Member · Morning Shift',
@@ -194,6 +183,7 @@ export const gymConfig = {
     },
     {
       id: 'rev-3',
+      initials: 'AG',
       author: 'Arindam Ghosh',
       rating: 5,
       context: 'Member · 1+ Year',

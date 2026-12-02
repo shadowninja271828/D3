@@ -6,25 +6,27 @@
 }
 
 :root {
-  --bg-page: #0d0e11;
-  --bg-surface: #16181d;
-  --border-card: #262932;
-  --text-heading: #f3efea;
-  --text-body: #9ca3af;
-  --accent-crimson: #e11d48;
-  --accent-crimson-hover: #be123c;
-  --accent-champagne: #d4af37;
+  --bg-obsidian: #070708;
+  --bg-charcoal: #0f1013;
+  --bg-elevated: #15171c;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent-flame: #f97316;
+  --accent-burnt: #ea580c;
+  --accent-gold: #eab308;
+  --accent-crimson: #991b1b;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-page);
-  color: var(--text-heading);
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--text-heading);
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

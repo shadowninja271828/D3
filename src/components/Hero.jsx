@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Clock, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, Phone, Star } from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
@@ -17,32 +17,33 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[82dvh] flex-col justify-between overflow-hidden border-b border-[#262932] bg-[#0d0e11]"
+      className="relative flex min-h-[84dvh] flex-col justify-between overflow-hidden border-b border-white/[0.08] bg-[#070708]"
     >
-      {/* Full-Width Darkened Real Gym Background Photo */}
+      {/* Full-Bleed Darkened Real Gym Photo + Subtle Flame Atmospheric Glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {!heroError ? (
           <img
             src={gymConfig.branding.heroImage}
             alt={gymConfig.branding.heroImageAlt}
-            className="h-full w-full object-cover object-center opacity-40"
+            className="h-full w-full object-cover object-center opacity-35"
             onError={() => setHeroError(true)}
           />
         ) : (
-          <div className="h-full w-full bg-[#16181d]" />
+          <div className="h-full w-full bg-[#0f1013]" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0d0e11] via-[#0d0e11]/88 to-[#0d0e11]/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e11] via-transparent to-[#0d0e11]/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#070708] via-[#070708]/88 to-[#070708]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070708] via-transparent to-[#070708]/60" />
+        <div className="absolute -right-20 top-1/4 h-[420px] w-[420px] rounded-full bg-[#ea580c]/12 blur-[140px]" />
       </div>
 
-      {/* Main Left-Aligned Editorial Headline Block */}
+      {/* Left-Aligned Monumental Editorial Copy */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-16 sm:px-6 sm:py-24">
         <div className="max-w-2xl">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="text-xs font-bold tracking-[0.22em] text-[#e11d48] uppercase"
+            transition={{ duration: 0.45 }}
+            className="text-xs font-bold tracking-[0.24em] text-[#f97316] uppercase"
           >
             {gymConfig.name} · {gymConfig.location.shortArea}
           </motion.p>
@@ -51,18 +52,19 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.06 }}
-            className="font-display mt-3 text-5xl leading-[0.94] font-extrabold tracking-tight text-[#f3efea] uppercase sm:text-7xl lg:text-[5.25rem]"
+            className="font-display mt-4 text-5xl leading-[0.92] font-extrabold tracking-tight text-[#f3f4f6] uppercase sm:text-7xl lg:text-[5.5rem]"
           >
-            {gymConfig.heroHeadline.lead}{' '}
-            <span className="text-[#e11d48]">{gymConfig.heroHeadline.accent}</span>{' '}
-            <span className="block">{gymConfig.heroHeadline.tail}</span>
+            {gymConfig.heroHeadline.lead}
+            <span className="mt-1 block text-[#f97316]">
+              {gymConfig.heroHeadline.accent}
+            </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.14 }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-[#9ca3af] sm:text-lg"
+            className="mt-6 max-w-xl text-base leading-relaxed text-[#9ca3af] sm:text-lg"
           >
             {gymConfig.heroPitch}
           </motion.p>
@@ -71,21 +73,21 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.22 }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <a
               href={trialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-md bg-[#e11d48] px-6 py-3.5 text-sm font-bold tracking-wide text-[#f3efea] uppercase transition-colors hover:bg-[#be123c]"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 bg-[#f97316] px-7 py-3.5 text-xs font-extrabold tracking-[0.16em] text-[#070708] uppercase transition-colors hover:bg-[#ea580c]"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Book Free Trial on WhatsApp</span>
+              <span>Book Your Free Session</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
 
             <a
               href={gymConfig.contact.phoneHref}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-md border border-[#f3efea]/25 bg-[#16181d]/70 px-6 py-3.5 text-sm font-bold tracking-wide text-[#f3efea] uppercase shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-sm transition-colors hover:border-[#e11d48] hover:text-[#e11d48]"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 border border-white/20 bg-[#0f1013]/70 px-7 py-3.5 text-xs font-bold tracking-[0.16em] text-[#f3f4f6] uppercase backdrop-blur-sm transition-colors hover:border-[#f97316] hover:text-[#f97316]"
             >
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Call {gymConfig.contact.phoneDisplay}</span>
@@ -94,28 +96,28 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom-Anchored 3-Column Horizontal Divider Strip */}
-      <div className="relative z-10 border-t border-[#262932] bg-[#0d0e11]/92 backdrop-blur-md">
-        <div className="mx-auto grid max-w-6xl divide-y divide-[#262932] md:grid-cols-3 md:divide-x md:divide-y-0">
+      {/* Bottom 3-Column Hairline Strip */}
+      <div className="relative z-10 border-t border-white/[0.08] bg-[#070708]/90 backdrop-blur-md">
+        <div className="mx-auto grid max-w-6xl divide-y divide-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0">
           <div className="flex items-start gap-3.5 px-4 py-4 sm:px-6 sm:py-5">
-            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#e11d48]" aria-hidden="true" />
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#f97316]" aria-hidden="true" />
             <div>
-              <p className="text-xs font-bold tracking-widest text-[#9ca3af] uppercase">
-                Morning & Evening Hours
+              <p className="text-[11px] font-bold tracking-[0.18em] text-[#9ca3af] uppercase">
+                Operating Hours
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#f3efea]">
+              <p className="mt-1 text-sm font-semibold text-[#f3f4f6]">
                 {gymConfig.hours.summary}
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3.5 px-4 py-4 sm:px-6 sm:py-5">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#e11d48]" aria-hidden="true" />
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#f97316]" aria-hidden="true" />
             <div>
-              <p className="text-xs font-bold tracking-widest text-[#9ca3af] uppercase">
-                Location Landmark
+              <p className="text-[11px] font-bold tracking-[0.18em] text-[#9ca3af] uppercase">
+                Location
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#f3efea]">
+              <p className="mt-1 text-sm font-semibold text-[#f3f4f6]">
                 {gymConfig.location.shortArea} · {gymConfig.location.landmark}
               </p>
             </div>
@@ -123,16 +125,16 @@ export default function Hero() {
 
           <div className="flex items-start gap-3.5 px-4 py-4 sm:px-6 sm:py-5">
             <Star
-              className="mt-0.5 h-5 w-5 shrink-0 fill-[#d4af37] text-[#d4af37]"
+              className="mt-0.5 h-4 w-4 shrink-0 fill-[#f59e0b] text-[#f59e0b]"
               aria-hidden="true"
             />
             <div>
-              <p className="text-xs font-bold tracking-widest text-[#9ca3af] uppercase">
-                Google Rating
+              <p className="text-[11px] font-bold tracking-[0.18em] text-[#9ca3af] uppercase">
+                Member Rating
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#f3efea]">
-                <span className="text-[#d4af37]">{gymConfig.trust.googleRating} ★</span>{' '}
-                ({gymConfig.trust.reviewCount} verified reviews)
+              <p className="mt-1 text-sm font-semibold text-[#f3f4f6]">
+                <span className="text-[#f59e0b]">{gymConfig.trust.googleRating} ★</span>{' '}
+                ({gymConfig.trust.reviewCount} Google reviews)
               </p>
             </div>
           </div>
