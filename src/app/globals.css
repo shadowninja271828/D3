@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display), sans-serif;
+  --font-display: var(--font-display), Impact, sans-serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --bg-obsidian: #070708;
-  --bg-charcoal: #0f1013;
-  --bg-elevated: #15171c;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --bg-base: #0b0c0f;
+  --bg-surface: #13151b;
+  --bg-elevated: #1b1e26;
+  --border-subtle: #252934;
   --text-primary: #f3f4f6;
-  --text-muted: #9ca3af;
+  --text-secondary: #9ca3af;
   --accent-flame: #f97316;
   --accent-burnt: #ea580c;
   --accent-gold: #eab308;
-  --accent-crimson: #991b1b;
+  --accent-crimson: #b91c1c;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-base);
   color: var(--text-primary);
 }
 
 body {
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-base);
   color: var(--text-primary);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -33,5 +33,16 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-display), Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.bg-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 22px
+  );
 }

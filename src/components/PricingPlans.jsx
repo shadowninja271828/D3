@@ -2,134 +2,188 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { Check, MessageCircle } from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
 import { buildPlanWhatsAppUrl } from '../utils/whatsapp';
 
 export default function PricingPlans() {
-  const [billing, setBilling] = useState('monthly');
+  const [viewMode, setViewMode] = useState('total');
 
   return (
     <section
       id="plans"
-      className="scroll-mt-20 border-b border-white/[0.08] bg-[#070708] py-20 sm:py-28"
+      className="scroll-mt-20 border-b border-[#252934] bg-[#0e1015] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Centered Header matching Figma Screenshot 3 */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold tracking-[0.24em] text-[#f97316] uppercase">
-            Memberships
-          </p>
-          <h2 className="font-display mt-3 text-5xl leading-[0.94] font-extrabold tracking-tight text-[#f3f4f6] uppercase sm:text-7xl">
-            CHOOSE YOUR <span className="text-[#f97316]">LEVEL.</span>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <h2 className="font-display text-4xl leading-[0.98] text-[#f3f4f6] uppercase sm:text-6xl">
+            HONEST PRICING.{' '}
+            <span className="text-[#f97316]">ZERO HIDDEN FEES.</span>
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#9ca3af] sm:text-base">
-            No contracts. No hidden fees. Just a clear path to becoming stronger than yesterday.
+            No joining-fee traps, no lock-in contracts. Start with a free trial on College Road, then pick the plan that fits.
           </p>
 
-          {/* Subtle Monthly / Quarterly Billing Toggle */}
-          <div className="mt-7 inline-flex border border-white/[0.1] bg-[#0f1013] p-1">
+          {/* Interactive Framer Motion Billing View Toggle */}
+          <div className="mt-7 inline-flex items-center rounded-full border border-[#252934] bg-[#13151b] p-1.5">
             {[
-              { id: 'monthly', label: 'Monthly' },
-              { id: 'quarterly', label: 'Quarterly · Save up to 17%' },
-            ].map((option) => {
-              const active = billing === option.id;
+              { id: 'total', label: 'Full Plan Fee' },
+              { id: 'monthly', label: 'Per-Month Breakdown', tag: 'Save up to 22%' },
+            ].map((tab) => {
+              const active = viewMode === tab.id;
               return (
                 <button
-                  key={option.id}
+                  key={tab.id}
                   type="button"
-                  onClick={() => setBilling(option.id)}
-                  className={`min-h-[40px] px-4 py-1.5 text-xs font-bold tracking-wider uppercase transition-colors ${
-                    active
-                      ? 'bg-[#f97316] text-[#070708]'
-                      : 'text-[#9ca3af] hover:text-[#f3f4f6]'
+                  onClick={() => setViewMode(tab.id)}
+                  className={`relative min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:px-5 ${
+                    active ? 'text-[#0b0c0f]' : 'text-[#9ca3af] hover:text-[#f3f4f6]'
                   }`}
                 >
-                  {option.label}
+                  {active && (
+                    <motion.span
+                      layoutId="pricing-toggle-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#f97316]"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <span>{tab.label}</span>
+                    {tab.tag && (
+                      <span
+                        className={`hidden text-[11px] font-bold sm:inline ${
+                          active ? 'text-[#0b0c0f]/80' : 'text-[#f97316]'
+                        }`}
+                      >
+                        {tab.tag}
+                      </span>
+                    )}
+                  </span>
                 </button>
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
-        {/* 3-Column Dark Layered Membership Cards */}
-        <div className="mt-14 grid items-stretch gap-6 md:grid-cols-3">
+        <div className="mt-12 grid items-stretch gap-6 md:grid-cols-3">
           {gymConfig.plans.map((plan, idx) => {
-            const tier = plan[billing];
             const enquireUrl = buildPlanWhatsAppUrl(
               gymConfig.contact.whatsappNumber,
               gymConfig.name,
-              {
-                name: `${plan.name} (${billing === 'monthly' ? 'Monthly' : 'Quarterly'})`,
-                duration: tier.duration,
-                price: `₹${tier.price} ${tier.suffix}`,
-              }
+              plan
             );
+
+            const displayPrice =
+              viewMode === 'total' ? plan.price : plan.monthlyEquivalent;
+            const displaySuffix =
+              viewMode === 'total' ? plan.billingSuffix : '/month';
 
             return (
               <motion.article
                 key={plan.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className={`relative flex flex-col justify-between border p-7 transition-colors duration-300 sm:p-8 ${
-                  plan.popular
-                    ? 'border-[#f97316]/60 bg-gradient-to-b from-[#ea580c]/12 via-[#0f1013] to-[#0f1013] md:-my-4 md:py-10'
-                    : 'border-white/[0.08] bg-[#0f1013] hover:border-white/20'
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                whileHover={{ y: -6 }}
+                className={`relative flex flex-col justify-between rounded-3xl border p-7 transition-shadow ${
+                  plan.featured
+                    ? 'border-[#f97316] bg-[#f97316] text-[#0b0c0f] shadow-[0_20px_60px_rgba(249,115,22,0.22)] md:-my-3 md:py-9'
+                    : 'border-[#252934] bg-[#13151b] text-[#f3f4f6]'
                 }`}
               >
-                {plan.popular && (
-                  <span className="absolute top-0 right-0 bg-[#f97316] px-3.5 py-1.5 text-[10px] font-extrabold tracking-[0.2em] text-[#070708] uppercase">
-                    Most Popular
+                {plan.savingsTag && (
+                  <span
+                    className={`absolute -top-3.5 left-7 rounded-full px-3.5 py-1 text-[10px] font-extrabold tracking-widest uppercase ${
+                      plan.featured
+                        ? 'bg-[#0b0c0f] text-[#f3f4f6]'
+                        : 'border border-[#f97316]/40 bg-[#1b1e26] text-[#f97316]'
+                    }`}
+                  >
+                    {plan.savingsTag}
                   </span>
                 )}
 
                 <div>
-                  <p className="text-xs font-bold tracking-[0.22em] text-[#f3f4f6]/85 uppercase">
-                    {plan.name}
-                  </p>
-
-                  <div className="mt-5 flex items-baseline gap-1.5">
-                    <span className="text-lg font-semibold text-[#9ca3af]">₹</span>
-                    <span className="font-display text-6xl leading-none font-extrabold tracking-tight text-[#f3f4f6]">
-                      {tier.price}
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-display text-3xl tracking-wide uppercase">
+                      {plan.tierLabel}
+                    </h3>
+                    <span
+                      className={`text-xs font-semibold ${
+                        plan.featured ? 'text-[#0b0c0f]/75' : 'text-[#9ca3af]'
+                      }`}
+                    >
+                      {plan.duration}
                     </span>
-                    <span className="text-xs text-[#9ca3af]">{tier.suffix}</span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#9ca3af]">
-                    {plan.tagline}
+                  <p
+                    className={`mt-1.5 text-sm ${
+                      plan.featured ? 'text-[#0b0c0f]/80' : 'text-[#9ca3af]'
+                    }`}
+                  >
+                    {plan.summary}
                   </p>
 
-                  <ul className="mt-7 space-y-3.5 border-t border-white/[0.08] pt-7">
+                  <div className="mt-6 flex items-baseline gap-1.5">
+                    <span className="font-display text-5xl tracking-tight sm:text-6xl">
+                      {displayPrice}
+                    </span>
+                    <span
+                      className={`text-xs font-semibold ${
+                        plan.featured ? 'text-[#0b0c0f]/75' : 'text-[#9ca3af]'
+                      }`}
+                    >
+                      {displaySuffix}
+                    </span>
+                  </div>
+
+                  <ul
+                    className={`mt-6 space-y-3 border-t pt-6 ${
+                      plan.featured ? 'border-[#0b0c0f]/15' : 'border-[#252934]'
+                    }`}
+                  >
                     {plan.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-center gap-3 text-sm text-[#e5e7eb]"
+                        className={`flex items-start gap-2.5 text-sm font-medium ${
+                          plan.featured ? 'text-[#0b0c0f]' : 'text-[#e5e7eb]'
+                        }`}
                       >
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f97316] text-[#070708]">
-                          <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
-                        </span>
+                        <Check
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            plan.featured ? 'text-[#0b0c0f]' : 'text-[#f97316]'
+                          }`}
+                          aria-hidden="true"
+                        />
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   href={enquireUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`mt-9 inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-5 py-3 text-xs font-extrabold tracking-[0.16em] uppercase transition-colors ${
-                    plan.popular
-                      ? 'bg-[#f97316] text-[#070708] hover:bg-[#ea580c]'
-                      : 'border border-white/[0.14] bg-transparent text-[#f3f4f6] hover:border-[#f97316] hover:text-[#f97316]'
+                  className={`mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold tracking-wider uppercase transition-colors ${
+                    plan.featured
+                      ? 'bg-[#0b0c0f] text-[#f3f4f6] hover:bg-[#1b1e26]'
+                      : 'border border-[#2f3543] bg-[#1b1e26] text-[#f3f4f6] hover:border-[#f97316] hover:bg-[#f97316] hover:text-[#0b0c0f]'
                   }`}
                 >
-                  <span>{plan.ctaLabel}</span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </a>
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Enquire on WhatsApp</span>
+                </motion.a>
               </motion.article>
             );
           })}

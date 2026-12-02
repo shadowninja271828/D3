@@ -2,15 +2,16 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Menu, Phone, X } from 'lucide-react';
+import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const navLinks = [
-  { href: '#programs', label: 'Training' },
-  { href: '#plans', label: 'Memberships' },
-  { href: '#reviews', label: 'Stories' },
-  { href: '#location', label: 'Location' },
+  { href: '#home', label: 'Home' },
+  { href: '#programs', label: 'Programs' },
+  { href: '#plans', label: 'Plans' },
+  { href: '#reviews', label: 'Reviews' },
+  { href: '#location', label: 'Contact' },
 ];
 
 export default function Navbar() {
@@ -23,13 +24,13 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#070708]/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-[#252934]/80 bg-[#0b0c0f]/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <a
           href="#home"
-          className="flex min-h-[44px] items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316]"
+          className="flex min-h-[44px] items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316]"
         >
-          <div className="h-9 w-9 shrink-0 overflow-hidden border border-[#f97316]/35 bg-[#0f1013]">
+          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[#f97316]/40 bg-[#13151b]">
             {!logoError ? (
               <img
                 src={gymConfig.branding.logo}
@@ -38,17 +39,17 @@ export default function Navbar() {
                 onError={() => setLogoError(true)}
               />
             ) : (
-              <span className="font-display flex h-full w-full items-center justify-center text-base font-bold text-[#f97316]">
+              <span className="font-display flex h-full w-full items-center justify-center text-base text-[#f97316]">
                 RF
               </span>
             )}
           </div>
           <div className="leading-none">
-            <span className="font-display block text-xl font-extrabold tracking-[0.1em] text-[#f3f4f6] uppercase">
-              {gymConfig.name}
+            <span className="font-display block text-lg tracking-wider text-[#f3f4f6] uppercase">
+              ROYAL
             </span>
-            <span className="mt-0.5 block text-[10px] font-semibold tracking-[0.22em] text-[#f97316] uppercase">
-              Champadanga
+            <span className="block text-[10px] font-semibold tracking-[0.26em] text-[#f97316] uppercase">
+              FITNESS
             </span>
           </div>
         </a>
@@ -58,9 +59,10 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-[44px] items-center text-xs font-semibold tracking-[0.16em] text-[#9ca3af] uppercase transition-colors hover:text-[#f3f4f6]"
+              className="group relative inline-flex min-h-[44px] items-center text-sm font-medium text-[#9ca3af] transition-colors hover:text-[#f3f4f6]"
             >
-              {link.label}
+              <span>{link.label}</span>
+              <span className="absolute right-0 bottom-2 left-0 h-[2px] origin-left scale-x-0 bg-[#f97316] transition-transform duration-200 group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
@@ -69,27 +71,28 @@ export default function Navbar() {
           <a
             href={gymConfig.contact.phoneHref}
             aria-label={`Call ${gymConfig.name}`}
-            className="hidden h-11 w-11 items-center justify-center border border-white/[0.1] bg-[#0f1013] text-[#f3f4f6] transition-colors hover:border-[#f97316] hover:text-[#f97316] sm:inline-flex"
+            className="hidden h-11 w-11 items-center justify-center rounded-full border border-[#252934] bg-[#13151b] text-[#f3f4f6] transition-colors hover:border-[#f97316] hover:text-[#f97316] sm:inline-flex"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
 
-          <a
+          <motion.a
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             href={trialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-[44px] items-center gap-2 bg-[#f97316] px-5 py-2.5 text-xs font-extrabold tracking-[0.14em] text-[#070708] uppercase transition-colors hover:bg-[#ea580c] sm:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 rounded-full bg-[#f97316] px-5 py-2.5 text-xs font-bold tracking-wider text-[#0b0c0f] uppercase transition-colors hover:bg-[#ea580c] sm:inline-flex"
           >
-            <span>Free Session</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            <span>Book Free Trial</span>
+          </motion.a>
 
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center border border-white/[0.1] bg-[#0f1013] text-[#f3f4f6] transition-colors hover:border-[#f97316] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#252934] bg-[#13151b] text-[#f3f4f6] transition-colors hover:border-[#f97316] md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -102,8 +105,8 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#0f1013]/95 backdrop-blur-md md:hidden"
+            transition={{ duration: 0.22 }}
+            className="overflow-hidden border-t border-[#252934] bg-[#13151b] md:hidden"
           >
             <nav className="flex flex-col gap-1 px-4 py-3" aria-label="Mobile navigation">
               {navLinks.map((link) => (
@@ -111,7 +114,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-[44px] items-center px-3 text-xs font-semibold tracking-[0.16em] text-[#f3f4f6] uppercase transition-colors hover:bg-white/[0.04]"
+                  className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[#f3f4f6] transition-colors hover:bg-[#1b1e26]"
                 >
                   {link.label}
                 </a>
@@ -121,10 +124,10 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="mt-2 flex min-h-[46px] items-center justify-center gap-2 bg-[#f97316] px-4 py-2.5 text-xs font-extrabold tracking-[0.14em] text-[#070708] uppercase transition-colors hover:bg-[#ea580c]"
+                className="mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#f97316] px-5 py-2.5 text-xs font-bold tracking-wider text-[#0b0c0f] uppercase transition-colors hover:bg-[#ea580c]"
               >
-                <span>Book Your Free Session</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Book Free Trial on WhatsApp</span>
               </a>
             </nav>
           </motion.div>

@@ -2,137 +2,158 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import {
+  Activity,
+  ArrowRight,
+  ClipboardList,
+  Dumbbell,
+  Flame,
+  MonitorPlay,
+  Users,
+} from 'lucide-react';
 import { gymConfig } from '../data/gymConfig';
-import { buildWhatsAppUrl } from '../utils/whatsapp';
 
-export default function Facilities() {
-  const [quoteImgError, setQuoteImgError] = useState(false);
+const iconMap = {
+  Dumbbell,
+  Activity,
+  Users,
+  Flame,
+  MonitorPlay,
+  ClipboardList,
+};
+
+function PhotoFacilityCard({ item, index }) {
+  const [imgError, setImgError] = useState(false);
+  const Icon = iconMap[item.icon] || Dumbbell;
 
   return (
-    <>
-      {/* WAYS TO TRAIN — WORK WITH INTENT. */}
-      <section
-        id="programs"
-        className="scroll-mt-20 border-b border-white/[0.08] bg-[#070708] py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid items-end gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-bold tracking-[0.24em] text-[#f97316] uppercase">
-                Ways to Train
-              </p>
-              <h2 className="font-display mt-3 text-5xl leading-[0.92] font-extrabold tracking-tight text-[#f3f4f6] uppercase sm:text-7xl">
-                WORK WITH
-                <span className="block text-[#f97316]">INTENT.</span>
-              </h2>
-            </div>
-
-            <div className="lg:col-span-5 lg:pb-2">
-              <p className="text-sm leading-relaxed text-[#9ca3af] sm:text-base">
-                Training isn&apos;t one-size-fits-all. Choose the discipline that meets you where you are and takes you where you want to go.
-              </p>
-            </div>
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -6 }}
+      className="group relative overflow-hidden rounded-2xl border border-[#252934] bg-[#13151b] transition-colors hover:border-[#f97316]/70"
+    >
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#13151b]">
+        {!imgError && item.image ? (
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-[#1b1e26] text-[#f97316]">
+            <Icon className="h-10 w-10" aria-hidden="true" />
           </div>
+        )}
 
-          {/* 3 Tall Minimal Editorial Discipline Cards */}
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {gymConfig.trainingWays.map((item, idx) => {
-              const exploreUrl = buildWhatsAppUrl(
-                gymConfig.contact.whatsappNumber,
-                `Hi ${gymConfig.name}, I would like to explore ${item.title} and book a free trial session.`
-              );
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0c0f] via-[#0b0c0f]/35 to-transparent" />
 
-              return (
-                <motion.article
-                  key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="group flex min-h-[360px] flex-col justify-between border border-white/[0.08] bg-[#0f1013] p-7 transition-colors duration-300 hover:border-[#f97316]/55 hover:bg-[#131419]"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-medium text-[#6b7280]">
-                      {item.number}
-                    </span>
-                    <span className="border border-[#f97316]/30 bg-[#070708] px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-[#f97316] uppercase">
-                      {item.tag}
-                    </span>
-                  </div>
-
-                  <div className="mt-16">
-                    <h3 className="font-display text-3xl leading-[0.98] font-extrabold tracking-wide text-[#f3f4f6] uppercase sm:text-4xl">
-                      {item.title}
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-[#9ca3af]">
-                      {item.description}
-                    </p>
-
-                    <a
-                      href={exploreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-8 inline-flex min-h-[44px] items-center gap-2 text-xs font-bold tracking-[0.18em] text-[#f3f4f6] uppercase transition-colors group-hover:text-[#f97316]"
-                    >
-                      <span>Explore Training</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* THE ROYAL FITNESS STANDARD — Full-Bleed Quote Feature */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#070708] py-24 sm:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-          {!quoteImgError ? (
-            <img
-              src={gymConfig.branding.quoteImage}
-              alt={gymConfig.branding.quoteImageAlt}
-              loading="lazy"
-              className="h-full w-full object-cover object-center opacity-25"
-              onError={() => setQuoteImgError(true)}
-            />
-          ) : (
-            <div className="h-full w-full bg-[#0f1013]" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070708] via-[#070708]/85 to-[#070708]/55" />
+        <div className="absolute top-3.5 left-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#f97316] text-[#0b0c0f] shadow-lg">
+          <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <span className="absolute top-3.5 right-3.5 rounded-full border border-white/10 bg-[#0b0c0f]/80 px-3 py-1 text-[11px] font-semibold text-[#f3f4f6] backdrop-blur-sm">
+          {item.badge}
+        </span>
+
+        <div className="absolute inset-x-0 bottom-0 p-5">
+          <h3 className="font-display text-2xl tracking-wide text-[#f3f4f6] uppercase">
+            {item.title}
+          </h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#d1d5db]">
+            {item.description}
+          </p>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+export default function Facilities() {
+  const photoFacilities = gymConfig.facilities.filter((f) => f.image);
+  const extraFacilities = gymConfig.facilities.filter((f) => !f.image);
+
+  return (
+    <section
+      id="programs"
+      className="scroll-mt-20 border-b border-[#252934] bg-[#0b0c0f] py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5 }}
-            className="max-w-3xl"
+            className="max-w-2xl"
           >
-            <p className="text-xs font-bold tracking-[0.24em] text-[#f97316] uppercase">
-              {gymConfig.standardQuote.eyebrow}
-            </p>
-
-            <blockquote className="font-display mt-5 text-4xl leading-[0.98] font-extrabold tracking-tight text-[#f3f4f6] uppercase sm:text-6xl">
-              &ldquo;{gymConfig.standardQuote.quote}&rdquo;
-            </blockquote>
-
-            <div className="mt-9 border-l-2 border-[#f97316] pl-4">
-              <p className="text-xs font-bold tracking-[0.18em] text-[#f3f4f6] uppercase">
-                {gymConfig.standardQuote.author}
-              </p>
-              <p className="mt-1 text-xs text-[#9ca3af]">
-                {gymConfig.standardQuote.role}
-              </p>
+            <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#f97316] uppercase">
+              <span className="h-[2px] w-7 bg-[#f97316]" aria-hidden="true" />
+              <span>What We Train</span>
             </div>
+            <h2 className="font-display mt-3 text-4xl leading-none text-[#f3f4f6] uppercase sm:text-6xl">
+              SIX WAYS TO <span className="text-[#f97316]">GET STRONGER.</span>
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#9ca3af] sm:text-base">
+              Whether you are picking up your first dumbbell, building cardio stamina, or training late after college and work — every zone is maintained for daily consistency.
+            </p>
           </motion.div>
+
+          <motion.a
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            href="#plans"
+            className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full border border-[#2f3543] bg-[#13151b] px-5 py-2.5 text-xs font-bold tracking-wider text-[#f3f4f6] uppercase transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+          >
+            <span>See Membership Plans</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </motion.a>
         </div>
-      </section>
-    </>
+
+        {/* Top Row: Photo-Backed Editorial Cards */}
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {photoFacilities.map((item, idx) => (
+            <PhotoFacilityCard key={item.id} item={item} index={idx} />
+          ))}
+        </div>
+
+        {/* Bottom Row: Sleek Matte Dark Support Cards */}
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
+          {extraFacilities.map((item, idx) => {
+            const Icon = iconMap[item.icon] || Dumbbell;
+            return (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="rounded-2xl border border-[#252934] bg-[#13151b] p-5 transition-colors hover:border-[#f97316]/60"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1b1e26] text-[#f97316]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full border border-[#252934] bg-[#0b0c0f] px-3 py-1 text-[11px] font-medium text-[#9ca3af]">
+                    {item.badge}
+                  </span>
+                </div>
+                <h3 className="font-display mt-4 text-xl tracking-wide text-[#f3f4f6] uppercase">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#9ca3af]">
+                  {item.description}
+                </p>
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

@@ -1,16 +1,15 @@
-import { Barlow_Condensed, Inter } from 'next/font/google';
+import { Anton, Inter } from 'next/font/google';
 import './globals.css';
 import { gymConfig } from '../data/gymConfig';
 
-const barlowCondensed = Barlow_Condensed({
-  weight: ['600', '700', '800'],
+const anton = Anton({
+  weight: '400',
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
 });
 
 const inter = Inter({
-  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
@@ -23,8 +22,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${barlowCondensed.variable} ${inter.variable}`}>
-      <body className="min-h-dvh bg-[#070708] font-sans text-[#f3f4f6] antialiased selection:bg-[#f97316] selection:text-[#070708]">
+    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
+      <body className="min-h-dvh bg-[#0b0c0f] font-sans text-[#f3f4f6] antialiased selection:bg-[#f97316] selection:text-[#0b0c0f]">
         {children}
       </body>
     </html>
