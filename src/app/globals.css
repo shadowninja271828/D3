@@ -6,24 +6,25 @@
 }
 
 :root {
-  --bg-charcoal: #101113;
-  --bg-surface: #17191c;
-  --border-iron: #272a30;
-  --text-bone: #efece6;
-  --text-muted: #9ca3af;
-  --accent-crimson: #dc2626;
-  --accent-crimson-dark: #b91c1c;
+  --bg-page: #0d0e11;
+  --bg-surface: #16181d;
+  --border-card: #262932;
+  --text-heading: #f3efea;
+  --text-body: #9ca3af;
+  --accent-crimson: #e11d48;
+  --accent-crimson-hover: #be123c;
+  --accent-champagne: #d4af37;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-charcoal);
-  color: var(--text-bone);
+  background-color: var(--bg-page);
+  color: var(--text-heading);
 }
 
 body {
-  background-color: var(--bg-charcoal);
-  color: var(--text-bone);
+  background-color: var(--bg-page);
+  color: var(--text-heading);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

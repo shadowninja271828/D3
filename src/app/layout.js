@@ -24,7 +24,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${barlowCondensed.variable} ${dmSans.variable}`}>
-      <body className="min-h-dvh bg-[#101113] font-sans text-[#efece6] antialiased selection:bg-[#dc2626] selection:text-[#efece6]">
+      <body className="min-h-dvh bg-[#0d0e11] font-sans text-[#f3efea] antialiased selection:bg-[#e11d48] selection:text-[#f3efea]">
         {children}
       </body>
     </html>
